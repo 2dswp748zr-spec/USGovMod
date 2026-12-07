@@ -3,25 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>USGov</title>
+  <title>USGovMod</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <div class="theme-bar">
+  <div class="toolbar">
     <label for="theme-select">Theme</label>
     <select id="theme-select"></select>
+    <span class="divider"></span>
+    <span id="edit-status">Click any text to edit</span>
+    <button id="download-btn" type="button" title="Save your edits as a new content.json">Download JSON</button>
+    <button id="reset-btn" type="button" title="Throw away edits and reload content.json">Reset</button>
   </div>
 
   <main class="column">
     <header class="intro">
-      <h1 data-content="title"></h1>
-      <h2 data-content="subtitle"></h2>
+      <h1 data-path="title"></h1>
+      <p class="subtitle" data-path="subtitle"></p>
     </header>
 
-    <section class="box">
-      <p data-content="body"></p>
-    </section>
+    <div id="sections"></div>
   </main>
 </body>
 </html>

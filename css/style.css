@@ -85,7 +85,7 @@ body {
   max-width: 760px;
   min-height: 100vh;
   margin: 0 auto;
-  padding: 4rem 2.5rem;
+  padding: 4rem 2.5rem 6rem;
   background: var(--column-bg);
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
   transition: background-color 0.25s ease;
@@ -98,7 +98,9 @@ body {
 }
 
 h1,
-h2 {
+h2,
+h3,
+.subtitle {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.2;
   margin: 0;
@@ -111,36 +113,80 @@ h1 {
   letter-spacing: -0.02em;
 }
 
-h2 {
+.subtitle {
   color: var(--subheading-color);
   font-size: 1.25rem;
   font-weight: 600;
   margin-top: 0.75rem;
 }
 
+.section {
+  margin-bottom: 2.5rem;
+}
+
+h2 {
+  color: var(--heading-color);
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+h3 {
+  color: var(--subheading-color);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
 .box {
   background: var(--box-bg);
   border-radius: 12px;
   padding: 1.5rem 1.75rem;
-  margin-bottom: 1.5rem;
+  margin-top: 0.75rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-}
-
-.box p {
-  margin: 0;
+  white-space: pre-wrap;   /* keep line breaks typed into the box */
 }
 
 /* ============================================================
-   THEME PICKER
+   EDITABLE TEXT
+   Dashed outline on hover, solid while typing.
    ============================================================ */
 
-.theme-bar {
+[data-path] {
+  border-radius: 6px;
+  outline: 2px dashed transparent;
+  outline-offset: 4px;
+  cursor: text;
+  transition: outline-color 0.15s ease;
+}
+
+[data-path]:hover {
+  outline-color: color-mix(in srgb, var(--subheading-color) 45%, transparent);
+}
+
+[data-path]:focus {
+  outline: 2px solid var(--subheading-color);
+}
+
+.box[data-path] {
+  border-radius: 12px;
+  outline-offset: 0;
+}
+
+/* ============================================================
+   TOOLBAR (theme picker + edit controls)
+   ============================================================ */
+
+.toolbar {
   position: fixed;
-  top: 1rem;
+  bottom: 1rem;
   right: 1rem;
+  z-index: 10;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
+  max-width: calc(100vw - 2rem);
   padding: 0.4rem 0.6rem;
   background: var(--box-bg);
   color: var(--text-color);
@@ -150,21 +196,38 @@ h2 {
   font-size: 0.85rem;
 }
 
-.theme-bar select {
+.toolbar select,
+.toolbar button {
   font: inherit;
   color: inherit;
   background: transparent;
   border: 1px solid currentColor;
   border-radius: 6px;
-  padding: 0.15rem 0.3rem;
+  padding: 0.15rem 0.5rem;
+  cursor: pointer;
 }
 
-.theme-bar option {
+.toolbar button:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.toolbar option {
   color: #222;
+}
+
+.divider {
+  width: 1px;
+  align-self: stretch;
+  background: currentColor;
+  opacity: 0.3;
+}
+
+#edit-status {
+  opacity: 0.75;
 }
 
 @media (max-width: 600px) {
   .column {
-    padding: 4.5rem 1.25rem 2rem;
+    padding: 2.5rem 1.25rem 7rem;
   }
 }

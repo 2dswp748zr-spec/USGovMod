@@ -1,5 +1,20 @@
 {
-  "title": "This is text from the json file.",
-  "subtitle": "This is text from the json file.",
-  "body": "This is text from the json file."
+  "title": "USGovMod",
+  "subtitle": "Page sub header",
+  "sections": [
+    {
+      "header": "Intro header",
+      "text": "Intro text box"
+    },
+    {
+      "header": "Body header",
+      "subheader": "Body sub header",
+      "text": "Body text box"
+    },
+    {
+      "header": "Email header",
+      "subheader": "Email sub header",
+      "text": "Email text box"
+    }
+  ]
 }
