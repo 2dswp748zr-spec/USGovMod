@@ -1,0 +1,170 @@
+/* ============================================================
+   THEMES
+   Each theme sets the same six colors. To add a theme, copy a
+   block, give it a new data-theme name, and add that name to
+   THEMES in js/main.js.
+   ============================================================ */
+
+:root,
+[data-theme="civic"] {          /* Navy and red on warm cream */
+  --page-bg:        #e9e4d8;
+  --column-bg:      #f8f5ee;
+  --box-bg:         #ffffff;
+  --heading-color:  #1f2f4d;
+  --subheading-color: #a3342b;
+  --text-color:     #2b2b2b;
+}
+
+[data-theme="midnight"] {       /* Dark mode, cool blues */
+  --page-bg:        #0d1117;
+  --column-bg:      #161b22;
+  --box-bg:         #1f2630;
+  --heading-color:  #e6edf3;
+  --subheading-color: #7ab7ff;
+  --text-color:     #c9d1d9;
+}
+
+[data-theme="sage"] {           /* Soft greens */
+  --page-bg:        #dfe6dc;
+  --column-bg:      #f3f6f1;
+  --box-bg:         #ffffff;
+  --heading-color:  #2f4a36;
+  --subheading-color: #5f7f4f;
+  --text-color:     #2e332f;
+}
+
+[data-theme="parchment"] {      /* Old-document browns */
+  --page-bg:        #d8c9a8;
+  --column-bg:      #efe5cf;
+  --box-bg:         #f8f1e1;
+  --heading-color:  #4a2f17;
+  --subheading-color: #8a5a2b;
+  --text-color:     #3b2a1a;
+}
+
+[data-theme="slate"] {          /* Neutral grays, teal accent */
+  --page-bg:        #2c3138;
+  --column-bg:      #e8eaed;
+  --box-bg:         #ffffff;
+  --heading-color:  #22272e;
+  --subheading-color: #1f7a7a;
+  --text-color:     #3a4048;
+}
+
+[data-theme="dusk"] {           /* Dark plum with warm accents */
+  --page-bg:        #1e1626;
+  --column-bg:      #2a2033;
+  --box-bg:         #362a41;
+  --heading-color:  #f4e3d7;
+  --subheading-color: #f0a868;
+  --text-color:     #ddd0e0;
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--text-color);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.column {
+  max-width: 760px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 4rem 2.5rem;
+  background: var(--column-bg);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
+  transition: background-color 0.25s ease;
+}
+
+.intro {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--subheading-color);
+}
+
+h1,
+h2 {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.2;
+  margin: 0;
+}
+
+h1 {
+  color: var(--heading-color);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  color: var(--subheading-color);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 0.75rem;
+}
+
+.box {
+  background: var(--box-bg);
+  border-radius: 12px;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.box p {
+  margin: 0;
+}
+
+/* ============================================================
+   THEME PICKER
+   ============================================================ */
+
+.theme-bar {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  background: var(--box-bg);
+  color: var(--text-color);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  font-family: system-ui, sans-serif;
+  font-size: 0.85rem;
+}
+
+.theme-bar select {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 0.15rem 0.3rem;
+}
+
+.theme-bar option {
+  color: #222;
+}
+
+@media (max-width: 600px) {
+  .column {
+    padding: 4.5rem 1.25rem 2rem;
+  }
+}
