@@ -1,0 +1,50 @@
+{
+  "title": {
+    "normal": "",
+    "nerd": ""
+  },
+  "subtitle": {
+    "normal": "",
+    "nerd": ""
+  },
+  "sections": [
+    {
+      "header": {
+        "normal": "",
+        "nerd": ""
+      },
+      "text": {
+        "normal": "",
+        "nerd": ""
+      }
+    },
+    {
+      "header": {
+        "normal": "",
+        "nerd": ""
+      },
+      "subheader": {
+        "normal": "",
+        "nerd": ""
+      },
+      "text": {
+        "normal": "",
+        "nerd": ""
+      }
+    },
+    {
+      "header": {
+        "normal": "",
+        "nerd": ""
+      },
+      "subheader": {
+        "normal": "",
+        "nerd": ""
+      },
+      "text": {
+        "normal": "",
+        "nerd": ""
+      }
+    }
+  ]
+}

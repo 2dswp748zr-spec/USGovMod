@@ -1,0 +1,50 @@
+{
+  "title": {
+    "normal": "USGovMod",
+    "nerd": "USGovMod"
+  },
+  "subtitle": {
+    "normal": "Page sub header (normal)",
+    "nerd": "Page sub header (nerd)"
+  },
+  "sections": [
+    {
+      "header": {
+        "normal": "Intro header (normal)",
+        "nerd": "Intro header (nerd)"
+      },
+      "text": {
+        "normal": "Intro text box (normal)",
+        "nerd": "Intro text box (nerd)"
+      }
+    },
+    {
+      "header": {
+        "normal": "Body header (normal)",
+        "nerd": "Body header (nerd)"
+      },
+      "subheader": {
+        "normal": "Body sub header (normal)",
+        "nerd": "Body sub header (nerd)"
+      },
+      "text": {
+        "normal": "Body text box (normal)",
+        "nerd": "Body text box (nerd)"
+      }
+    },
+    {
+      "header": {
+        "normal": "Email header (normal)",
+        "nerd": "Email header (nerd)"
+      },
+      "subheader": {
+        "normal": "Email sub header (normal)",
+        "nerd": "Email sub header (nerd)"
+      },
+      "text": {
+        "normal": "Email text box (normal)",
+        "nerd": "Email text box (nerd)"
+      }
+    }
+  ]
+}

@@ -12,7 +12,7 @@
     <label for="theme-select">Theme</label>
     <select id="theme-select"></select>
     <span class="divider"></span>
-    <span id="edit-status">Click any text to edit</span>
+    <span id="edit-status"></span>
     <button id="download-btn" type="button" title="Save your edits as a new content.json">Download JSON</button>
     <button id="reset-btn" type="button" title="Throw away edits and reload content.json">Reset</button>
   </div>
@@ -25,10 +25,21 @@
       </div>
 
       <div class="switch-box" aria-label="Page options">
+        <div class="switch-row" data-switch="scheme">
+          <button type="button" class="switch-icon" data-value="light" title="Light mode" aria-label="Light mode">☀️</button>
+          <button type="button" class="switch" role="switch" aria-label="Dark mode"><span class="knob"></span></button>
+          <button type="button" class="switch-icon" data-value="dark" title="Dark mode" aria-label="Dark mode">🌙</button>
+        </div>
         <div class="switch-row" data-switch="mode">
           <button type="button" class="switch-icon" data-value="normal" title="Normal mode" aria-label="Normal mode">🙂</button>
           <button type="button" class="switch" role="switch" aria-label="Nerd mode"><span class="knob"></span></button>
           <button type="button" class="switch-icon" data-value="nerd" title="Nerd mode" aria-label="Nerd mode">🤓</button>
+        </div>
+        <!-- Temporary: switches between AI_Content.json and Human_Content.json while drafting. -->
+        <div class="switch-row dev-only" data-switch="source">
+          <button type="button" class="switch-icon" data-value="ai" title="AI draft (AI_Content.json)" aria-label="AI draft">🤖</button>
+          <button type="button" class="switch" role="switch" aria-label="Human draft"><span class="knob"></span></button>
+          <button type="button" class="switch-icon" data-value="human" title="Human draft (Human_Content.json)" aria-label="Human draft">✍️</button>
         </div>
       </div>
     </header>

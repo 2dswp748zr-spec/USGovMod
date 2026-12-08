@@ -1,32 +1,63 @@
+/* ============================================================
+   SETTINGS
+   ============================================================ */
+
 // Theme names must match the [data-theme="..."] blocks in css/style.css.
 const THEMES = ["civic", "midnight", "sage", "parchment", "slate", "dusk"];
-const THEME_KEY = "theme";
-const DRAFT_KEY = "contentDraft"; // unsaved on-page edits, kept in this browser
+
+// Theme picked automatically when the mode or light/dark switch changes.
+// The Theme menu can still override it.
+const DEFAULT_THEMES = {
+  normal: { light: "civic", dark: "midnight" },
+  nerd:   { light: "slate", dark: "dusk" },
+};
+
+// Content files. The "source" switch picks between them (temporary, for drafting).
+const SOURCES = {
+  ai:    "AI_Content.json",
+  human: "Human_Content.json",
+};
+
+// Each switch row in index.html has a left value and a right value, and sets
+// <html data-NAME="value"> so CSS can react, e.g. [data-mode="nerd"] .x { ... }
+const SWITCHES = {
+  scheme: { left: "light",  right: "dark" },
+  mode:   { left: "normal", right: "nerd" },
+  source: { left: "ai",     right: "human" },
+};
 
 let content = null;
 
-/* ---------- Loading and rendering ---------- */
+const state = (name) => document.documentElement.dataset[name];
+const draftKey = () => `draft:${state("source")}`;
 
-async function fetchFileContent() {
-  const response = await fetch("content.json", { cache: "no-store" });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return response.json();
-}
+/* ============================================================
+   CONTENT
+   Every text field in the JSON is { "normal": "...", "nerd": "..." }.
+   ============================================================ */
 
 async function loadContent() {
+  const file = SOURCES[state("source")];
   try {
-    const draft = localStorage.getItem(DRAFT_KEY);
-    content = draft ? JSON.parse(draft) : await fetchFileContent();
+    const draft = localStorage.getItem(draftKey());
+    if (draft) {
+      content = JSON.parse(draft);
+    } else {
+      const response = await fetch(file, { cache: "no-store" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      content = await response.json();
+    }
     render();
-    setStatus(draft ? "Showing your unsaved edits" : "Click any text to edit");
+    setStatus(draft ? "unsaved edits" : "click any text to edit");
   } catch (err) {
-    console.error("Could not load content.json:", err);
+    console.error(`Could not load ${file}:`, err);
     document.getElementById("sections").textContent =
-      "Could not load content.json. Open this page through a local server (see README).";
+      `Could not load ${file}. Open this page through the local server (see README).`;
   }
 }
 
-// Builds the sections from content.sections, then fills every [data-path] element.
+// Builds the sections, then fills every [data-path] element with the
+// text for the current mode.
 function render() {
   const container = document.getElementById("sections");
   container.replaceChildren();
@@ -44,19 +75,33 @@ function render() {
     container.append(el);
   });
 
+  const mode = state("mode");
   document.querySelectorAll("[data-path]").forEach((el) => {
-    el.textContent = getPath(el.dataset.path) ?? "";
+    el.textContent = getPath(el.dataset.path)?.[mode] ?? "";
     el.contentEditable = "plaintext-only";
     el.spellcheck = true;
+    el.dataset.placeholder = placeholderFor(el.dataset.path);
   });
 
-  document.title = content.title;
+  updateDocumentTitle();
 }
 
 function makeEditable(tag, path) {
   const el = document.createElement(tag);
   el.dataset.path = path;
   return el;
+}
+
+// Shown faintly in empty fields: "sections.1.subheader" -> "Empty sub header"
+function placeholderFor(path) {
+  const field = path.split(".").pop();
+  const names = { title: "title", subtitle: "page sub header", header: "header",
+                  subheader: "sub header", text: "text box" };
+  return `Empty ${names[field] ?? field}`;
+}
+
+function updateDocumentTitle() {
+  document.title = content.title?.[state("mode")] || "USGovMod";
 }
 
 /* ---------- Editing ---------- */
@@ -66,77 +111,78 @@ function getPath(path) {
   return path.split(".").reduce((obj, key) => obj?.[key], content);
 }
 
-function setPath(path, value) {
-  const keys = path.split(".");
-  const last = keys.pop();
-  keys.reduce((obj, key) => obj[key], content)[last] = value;
-}
-
 function onEdit(event) {
   const el = event.target.closest("[data-path]");
   if (!el) return;
-  setPath(el.dataset.path, el.innerText);
-  if (el.dataset.path === "title") document.title = el.innerText;
-  localStorage.setItem(DRAFT_KEY, JSON.stringify(content));
-  setStatus("Edited (saved in this browser, not in content.json yet)");
+  // Browsers leave a stray line break when a field is emptied; clear it so
+  // the placeholder shows again.
+  if (el.innerText.trim() === "") el.textContent = "";
+
+  getPath(el.dataset.path)[state("mode")] = el.innerText;
+  if (el.dataset.path === "title") updateDocumentTitle();
+  localStorage.setItem(draftKey(), JSON.stringify(content));
+  setStatus("unsaved edits");
 }
 
 function downloadJson() {
   const blob = new Blob([JSON.stringify(content, null, 2) + "\n"], { type: "application/json" });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
-  link.download = "content.json";
+  link.download = SOURCES[state("source")];
   link.click();
   URL.revokeObjectURL(link.href);
 }
 
 async function resetContent() {
-  if (!confirm("Discard your on-page edits and reload content.json?")) return;
-  localStorage.removeItem(DRAFT_KEY);
+  const file = SOURCES[state("source")];
+  if (!confirm(`Discard your on-page edits and reload ${file}?`)) return;
+  localStorage.removeItem(draftKey());
   await loadContent();
 }
 
 function setStatus(text) {
-  document.getElementById("edit-status").textContent = text;
+  document.getElementById("edit-status").textContent = `${SOURCES[state("source")]}: ${text}`;
 }
 
-/* ---------- Themes ---------- */
+/* ============================================================
+   THEMES
+   ============================================================ */
 
 function applyTheme(name) {
   document.documentElement.dataset.theme = name;
-  localStorage.setItem(THEME_KEY, name);
+  document.getElementById("theme-select").value = name;
+  localStorage.setItem("theme", name);
+}
+
+function applyDefaultTheme() {
+  applyTheme(DEFAULT_THEMES[state("mode")][state("scheme")]);
 }
 
 function setUpThemePicker() {
   const select = document.getElementById("theme-select");
-  // ?theme=name in the URL wins, then the saved choice, then the first theme.
-  const fromUrl = new URLSearchParams(location.search).get("theme");
-  const saved = localStorage.getItem(THEME_KEY);
-  const current = [fromUrl, saved].find((t) => THEMES.includes(t)) || THEMES[0];
-
   THEMES.forEach((name) => {
     const option = document.createElement("option");
     option.value = name;
     option.textContent = name[0].toUpperCase() + name.slice(1);
     select.append(option);
   });
-
-  select.value = current;
-  applyTheme(current);
   select.addEventListener("change", () => applyTheme(select.value));
+
+  // ?theme=name in the URL wins, then the last theme used, then the default
+  // for the current switches.
+  const fromUrl = new URLSearchParams(location.search).get("theme");
+  const saved = localStorage.getItem("theme");
+  const theme = [fromUrl, saved].find((t) => THEMES.includes(t));
+  theme ? applyTheme(theme) : applyDefaultTheme();
 }
 
-/* ---------- Switch box ---------- */
+/* ============================================================
+   SWITCH BOX
+   ============================================================ */
 
-// Each switch row has a left value, a right value and sets
-// <html data-NAME="value">, so CSS can react to it, e.g.
-//   [data-mode="nerd"] .something { ... }
-const SWITCHES = {
-  mode: { left: "normal", right: "nerd" },
-};
-
+// Updates the page and the switch's look. Does not trigger side effects.
 function setSwitch(name, value) {
-  const { left, right } = SWITCHES[name];
+  const { right } = SWITCHES[name];
   const row = document.querySelector(`[data-switch="${name}"]`);
   document.documentElement.dataset[name] = value;
   localStorage.setItem(`switch:${name}`, value);
@@ -146,29 +192,51 @@ function setSwitch(name, value) {
   );
 }
 
+// What else happens when the user flips a switch.
+function onSwitchChanged(name) {
+  if (name === "scheme") applyDefaultTheme();
+  if (name === "mode") { applyDefaultTheme(); render(); }
+  if (name === "source") loadContent();
+}
+
+function initialValue(name) {
+  const { left, right } = SWITCHES[name];
+  // ?mode=nerd (etc.) in the URL wins, then the saved choice.
+  const fromUrl = new URLSearchParams(location.search).get(name);
+  const saved = localStorage.getItem(`switch:${name}`);
+  const choice = [fromUrl, saved].find((v) => v === left || v === right);
+  if (choice) return choice;
+  // First visit: follow the computer's light/dark setting.
+  if (name === "scheme" && matchMedia("(prefers-color-scheme: dark)").matches) return right;
+  return left;
+}
+
 function setUpSwitches() {
   Object.entries(SWITCHES).forEach(([name, { left, right }]) => {
     const row = document.querySelector(`[data-switch="${name}"]`);
-    // ?mode=nerd in the URL wins, then the saved choice, then the left side.
-    const fromUrl = new URLSearchParams(location.search).get(name);
-    const saved = localStorage.getItem(`switch:${name}`);
-    setSwitch(name, [fromUrl, saved].find((v) => v === left || v === right) || left);
+    setSwitch(name, initialValue(name));
 
+    const flipTo = (value) => {
+      if (value === state(name)) return;
+      setSwitch(name, value);
+      onSwitchChanged(name);
+    };
     // The toggle flips sides; clicking an icon picks that side.
-    row.querySelector(".switch").addEventListener("click", () => {
-      const current = document.documentElement.dataset[name];
-      setSwitch(name, current === right ? left : right);
-    });
+    row.querySelector(".switch").addEventListener("click", () =>
+      flipTo(state(name) === right ? left : right)
+    );
     row.querySelectorAll(".switch-icon").forEach((icon) =>
-      icon.addEventListener("click", () => setSwitch(name, icon.dataset.value))
+      icon.addEventListener("click", () => flipTo(icon.dataset.value))
     );
   });
 }
 
-/* ---------- Start ---------- */
+/* ============================================================
+   START
+   ============================================================ */
 
-setUpThemePicker();
 setUpSwitches();
+setUpThemePicker();
 document.querySelector("main").addEventListener("input", onEdit);
 document.getElementById("download-btn").addEventListener("click", downloadJson);
 document.getElementById("reset-btn").addEventListener("click", resetContent);
