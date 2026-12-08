@@ -37,16 +37,17 @@ Top-level keys, in page order:
 | Key | What it fills |
 | --- | --- |
 | `title`, `subtitle` | Page title (also the browser tab) and the line under it |
-| `tooltip` | Hover text on the normal/nerd switch |
+| `tooltip` | Hover text on the switch faces: `normal` on 🙂, `nerd` on 🤓 |
 | `intro` | Opening paragraph |
 | `timelineHeading` | "How we got here", beside the first panel |
-| `sections` | Zigzag panels: `header`, `text`, optional `links` (`header` + `items` of `label`/`url`) |
+| `sections` | Zigzag panels: `header`, `text`, optional `links` (`header` + `items` of `label`/`url`; `url` also has a normal and a nerd value) |
 | `action` | Bottom area: `letterHeader`, `letter` (the email draft), `tableHeader`, table `columns` and `rows` |
 
 Add a panel by adding an entry to `sections` in both files; the panels
 alternate sides and the connector lines are drawn automatically.
 `PANEL_START` in `js/main.js` sets which side the first panel is on
-(`?start=left` in the URL to compare).
+(`?start=left` in the URL to compare), and `CONNECTOR_STYLES` sets the
+line pattern (dashed, solid, repeating).
 
 ## Editing text on the page
 

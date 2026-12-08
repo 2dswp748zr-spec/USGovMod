@@ -80,14 +80,20 @@
               "normal": "",
               "nerd": ""
             },
-            "url": ""
+            "url": {
+              "normal": "",
+              "nerd": ""
+            }
           },
           {
             "label": {
               "normal": "",
               "nerd": ""
             },
-            "url": ""
+            "url": {
+              "normal": "",
+              "nerd": ""
+            }
           }
         ]
       }

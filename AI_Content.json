@@ -8,8 +8,8 @@
     "nerd": "Proposed patch notes for the U.S. political system."
   },
   "tooltip": {
-    "normal": "Nerd mode: same story, more legal detail.",
-    "nerd": "Normal mode: the short version."
+    "normal": "Normal mode: the short version.",
+    "nerd": "Nerd mode: same story, more legal detail."
   },
   "intro": {
     "normal": "Corporations can spend too much money in our elections. Especially as AI puts pressure on the economy, we the people need to have more say with our elected representatives than massive companies do.",
@@ -71,23 +71,29 @@
       },
       "links": {
         "header": {
-          "normal": "Links",
-          "nerd": "Links"
+          "normal": "Bill language",
+          "nerd": "Bill language"
         },
         "items": [
           {
             "label": {
-              "normal": "Montana Initiative 194 (voter guide)",
-              "nerd": "Montana Initiative 194 (voter guide)"
+              "normal": "Montana I-194: full text (MT Secretary of State)",
+              "nerd": "Montana I-194: full text (MT Secretary of State)"
             },
-            "url": "https://dailymontanan.com/voter-guides/ballot-measures/initiative-194/"
+            "url": {
+              "normal": "https://sosmt.gov/wp-content/uploads/wpfd/preview_files/I-194(d4249530242056d948420c5212f6f750).pdf",
+              "nerd": "https://sosmt.gov/wp-content/uploads/wpfd/preview_files/I-194(d4249530242056d948420c5212f6f750).pdf"
+            }
           },
           {
             "label": {
-              "normal": "Hawaii SB 2471 (news)",
-              "nerd": "Hawaii SB 2471 (news)"
+              "normal": "Hawaii SB 2471 / Act 11: final text (HI Legislature)",
+              "nerd": "Hawaii SB 2471 / Act 11: final text (HI Legislature)"
             },
-            "url": "https://dailymontanan.com/2026/06/17/hawaii-enacts-law-modeled-on-montana-plan/"
+            "url": {
+              "normal": "https://data.capitol.hawaii.gov/sessions/session2026/bills/SB2471_CD2_.pdf",
+              "nerd": "https://data.capitol.hawaii.gov/sessions/session2026/bills/SB2471_CD2_.pdf"
+            }
           }
         ]
       }

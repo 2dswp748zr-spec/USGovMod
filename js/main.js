@@ -3,7 +3,9 @@
    ============================================================ */
 
 // Theme names must match the [data-theme="..."] blocks in css/style.css.
-const THEMES = ["civic", "midnight", "sage", "parchment", "slate", "dusk"];
+const THEMES = ["civic", "midnight", "sage", "parchment", "slate", "dusk", "sky", "lavender"];
+// Marked "(new)" in the Theme menu while they're being tried out.
+const NEW_THEMES = ["sky", "lavender"];
 
 // Theme picked automatically when the mode or light/dark switch changes.
 // The Theme menu can still override it.
@@ -28,6 +30,9 @@ const SWITCHES = {
 
 // Which side the first timeline panel sits on; they alternate from there.
 const PANEL_START = "right";
+
+// Connector line styles, repeated in order (mockup: dashed, solid, dashed, solid).
+const CONNECTOR_STYLES = ["dashed", "solid"];
 
 let content = null;
 
@@ -82,7 +87,10 @@ function render() {
     }
   });
 
-  document.querySelector("[data-switch='mode']").dataset.tooltip = content.tooltip?.[mode] ?? "";
+  // Each face on the mode switch gets its own tooltip: tooltip.normal, tooltip.nerd.
+  document.querySelectorAll("[data-switch='mode'] .switch-icon").forEach((icon) => {
+    icon.dataset.tooltip = content.tooltip?.[icon.dataset.value] ?? "";
+  });
   updateDocumentTitle();
   drawConnectors();
 }
@@ -111,7 +119,7 @@ function buildPanels() {
       const list = document.createElement("ul");
       section.links.items.forEach((item, j) => {
         const link = makeEditable("a", `sections.${i}.links.items.${j}.label`);
-        link.href = item.url || "#";
+        link.href = item.url?.[state("mode")] || "#";
         link.target = "_blank";
         link.rel = "noopener";
         const li = document.createElement("li");
@@ -230,6 +238,7 @@ function drawConnectors() {
     }
     const path = document.createElementNS(NS, "path");
     path.setAttribute("d", d);
+    if (CONNECTOR_STYLES[i % CONNECTOR_STYLES.length] === "dashed") path.classList.add("dashed");
     svg.append(path);
     dot(endX, endY);
   }
@@ -337,7 +346,8 @@ function setUpThemePicker() {
   THEMES.forEach((name) => {
     const option = document.createElement("option");
     option.value = name;
-    option.textContent = name[0].toUpperCase() + name.slice(1);
+    option.textContent = name[0].toUpperCase() + name.slice(1) +
+      (NEW_THEMES.includes(name) ? " (new)" : "");
     select.append(option);
   });
   select.addEventListener("change", () => applyTheme(select.value));
