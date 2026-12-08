@@ -58,6 +58,16 @@
       "text": {
         "normal": "",
         "nerd": ""
+      }
+    },
+    {
+      "header": {
+        "normal": "",
+        "nerd": ""
+      },
+      "text": {
+        "normal": "",
+        "nerd": ""
       },
       "links": {
         "header": {
@@ -80,16 +90,6 @@
             "url": ""
           }
         ]
-      }
-    },
-    {
-      "header": {
-        "normal": "",
-        "nerd": ""
-      },
-      "text": {
-        "normal": "",
-        "nerd": ""
       }
     }
   ],

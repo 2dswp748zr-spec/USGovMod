@@ -95,7 +95,8 @@ body {
   max-width: 920px;
   min-height: 100vh;
   margin: 0 auto;
-  padding: 3.5rem 3rem 7rem;
+  --column-pad: 3rem;
+  padding: 3.5rem var(--column-pad) 7rem;
   background: var(--column-bg);
   border-inline: 1px solid var(--hairline);
   transition: background-color 0.25s ease;
@@ -212,6 +213,21 @@ h1 {
   box-shadow: var(--shadow);
   padding: 1.4rem 1.6rem;
   white-space: pre-wrap;   /* keep line breaks typed into the box */
+}
+
+/* Nerd mode: boxes stick to the column's edge on their outer side. */
+[data-mode="nerd"] .panel.side-left .box {
+  margin-left: calc(-1 * var(--column-pad));
+  border-left: none;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+[data-mode="nerd"] .panel.side-right .box {
+  margin-right: calc(-1 * var(--column-pad));
+  border-right: none;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 /* Links sit in the empty space beside their panel, level with its top. */
@@ -378,8 +394,8 @@ h1 {
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 0.6rem 0.75rem;
+  gap: 0.45rem;
+  padding: 0.55rem 0.65rem;
   background: var(--box-bg);
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
@@ -395,7 +411,7 @@ h1 {
 
 .switch-icon {
   font: inherit;
-  font-size: 1.4rem;
+  font-size: 1.25rem;
   line-height: 1;
   padding: 0;
   background: none;
@@ -415,8 +431,8 @@ h1 {
 /* Pill toggle: grey when off, theme color when on. */
 .switch {
   position: relative;
-  width: 3.25rem;
-  height: 1.85rem;
+  width: 2.9rem;
+  height: 1.65rem;
   padding: 0;
   border: none;
   border-radius: 999px;
@@ -431,10 +447,10 @@ h1 {
 
 .switch .knob {
   position: absolute;
-  top: 0.2rem;
-  left: 0.2rem;
-  width: 1.45rem;
-  height: 1.45rem;
+  top: 0.175rem;
+  left: 0.175rem;
+  width: 1.3rem;
+  height: 1.3rem;
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
@@ -442,7 +458,7 @@ h1 {
 }
 
 .switch[aria-checked="true"] .knob {
-  transform: translateX(1.4rem);
+  transform: translateX(1.25rem);
 }
 
 .switch:focus-visible,
@@ -458,7 +474,7 @@ h1 {
 }
 
 /* Tooltip, text from "tooltip" in the content file. */
-.switch-row.has-tooltip[data-tooltip]:not([data-tooltip=""])::after {
+.switch-row.has-tooltip::after {
   content: attr(data-tooltip);
   position: absolute;
   top: 50%;
@@ -474,11 +490,18 @@ h1 {
   line-height: 1.35;
   opacity: 0;
   pointer-events: none;
+  z-index: 5;
   transition: opacity 0.15s ease;
 }
 
-.switch-row.has-tooltip:hover::after {
+/* Also shown on keyboard focus. Hidden when there's no tooltip text. */
+.switch-row.has-tooltip:hover::after,
+.switch-row.has-tooltip:focus-within::after {
   opacity: 1;
+}
+
+.switch-row.has-tooltip[data-tooltip=""]::after {
+  display: none;
 }
 
 /* ============================================================
@@ -555,7 +578,15 @@ h1 {
 
 @media (max-width: 720px) {
   .column {
-    padding: 2rem 1.25rem 8rem;
+    --column-pad: 1.25rem;
+    padding: 2rem var(--column-pad) 8rem;
+  }
+
+  /* Stacked: nerd-mode boxes run edge to edge. */
+  [data-mode="nerd"] .panel .box {
+    margin-inline: calc(-1 * var(--column-pad));
+    border-inline: none;
+    border-radius: 0;
   }
 
   .timeline-heading {
