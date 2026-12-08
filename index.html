@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>USGovMod</title>
-  <link rel="stylesheet" href="css/style.css?v=5">
-  <script src="js/main.js?v=5" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <script src="js/main.js?v=7" defer></script>
 </head>
 <body>
   <div class="toolbar">
@@ -15,8 +15,8 @@
     <span id="edit-status"></span>
     <!-- DEV ONLY: shown when serve.py is running; writes straight to the content file. -->
     <button id="save-btn" type="button" hidden title="Write your edits into the content file (Ctrl+S)">Save</button>
-    <button id="download-btn" type="button" title="Save your edits as a new content.json">Download JSON</button>
-    <button id="reset-btn" type="button" title="Throw away edits and reload content.json">Reset</button>
+    <button id="download-btn" type="button" title="Save your edits as a JSON file in Downloads">Download JSON</button>
+    <button id="reset-btn" type="button" title="Throw away edits and reload the content file">Reset</button>
   </div>
 
   <main class="column">
@@ -32,10 +32,11 @@
           <button type="button" class="switch" role="switch" aria-label="Dark mode"><span class="knob"></span></button>
           <button type="button" class="switch-icon" data-value="dark" title="Dark mode" aria-label="Dark mode">🌙</button>
         </div>
-        <div class="switch-row" data-switch="mode">
-          <button type="button" class="switch-icon" data-value="normal" title="Normal mode" aria-label="Normal mode">🙂</button>
+        <!-- data-tooltip is filled from "tooltip" in the content file. -->
+        <div class="switch-row has-tooltip" data-switch="mode">
+          <button type="button" class="switch-icon" data-value="normal" aria-label="Normal mode">🙂</button>
           <button type="button" class="switch" role="switch" aria-label="Nerd mode"><span class="knob"></span></button>
-          <button type="button" class="switch-icon" data-value="nerd" title="Nerd mode" aria-label="Nerd mode">🤓</button>
+          <button type="button" class="switch-icon" data-value="nerd" aria-label="Nerd mode">🤓</button>
         </div>
         <!-- Temporary: switches between AI_Content.json and Human_Content.json while drafting. -->
         <div class="switch-row dev-only" data-switch="source">
@@ -46,7 +47,26 @@
       </div>
     </header>
 
-    <div id="sections"></div>
+    <p class="lead" data-path="intro"></p>
+
+    <!-- Panels are built by js/main.js from "sections". They alternate sides,
+         starting on the side in data-start (?start=left to compare). -->
+    <div class="timeline" id="timeline">
+      <svg class="connectors" id="connectors" aria-hidden="true"></svg>
+      <h2 class="timeline-heading" data-path="timelineHeading"></h2>
+      <div id="panels"></div>
+    </div>
+
+    <section class="action">
+      <div class="action-letter">
+        <h3 class="panel-label" data-path="action.letterHeader"></h3>
+        <textarea class="letter" data-path="action.letter" rows="16"></textarea>
+      </div>
+      <div class="action-table">
+        <h3 class="panel-label" data-path="action.tableHeader"></h3>
+        <table class="rep-table" id="rep-table"></table>
+      </div>
+    </section>
   </main>
 </body>
 </html>

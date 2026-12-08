@@ -61,8 +61,18 @@
 }
 
 /* ============================================================
-   LAYOUT
+   SHARED LOOK
+   "Sleek": hairline borders and soft, low shadows, both derived
+   from the theme's text color so they work in light and dark.
    ============================================================ */
+
+:root {
+  --hairline: color-mix(in srgb, var(--text-color) 10%, transparent);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 30px -18px rgba(0, 0, 0, 0.25);
+  --radius: 14px;
+  --line-color: color-mix(in srgb, var(--subheading-color) 55%, transparent);
+  --panel-width: 56%;  /* each zigzag panel; the rest is the gap/connector side */
+}
 
 *,
 *::before,
@@ -76,78 +86,251 @@ body {
   background: var(--page-bg);
   color: var(--text-color);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   line-height: 1.65;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .column {
-  max-width: 760px;
+  max-width: 920px;
   min-height: 100vh;
   margin: 0 auto;
-  padding: 4rem 2.5rem 6rem;
+  padding: 3.5rem 3rem 7rem;
   background: var(--column-bg);
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
+  border-inline: 1px solid var(--hairline);
   transition: background-color 0.25s ease;
 }
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+/* ---------- Top: title + switch box ---------- */
 
 .intro {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1.5rem;
-  margin-bottom: 2.5rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 2px solid var(--subheading-color);
-}
-
-h1,
-h2,
-h3,
-.subtitle {
-  line-height: 1.2;
-  margin: 0;
+  margin-bottom: 2rem;
 }
 
 h1 {
   color: var(--heading-color);
   font-size: clamp(2rem, 5vw, 2.75rem);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 }
 
 .subtitle {
   color: var(--subheading-color);
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-top: 0.75rem;
-}
-
-.section {
-  margin-bottom: 2.5rem;
-}
-
-h2 {
-  color: var(--heading-color);
-  font-size: 1.6rem;
-  font-weight: 700;
-  margin-bottom: 0.35rem;
-}
-
-h3 {
-  color: var(--subheading-color);
   font-size: 1.1rem;
-  font-weight: 600;
-  margin-bottom: 0.35rem;
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+
+.lead {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  max-width: 44rem;
+  padding-bottom: 2.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* ---------- Zigzag timeline ---------- */
+
+.timeline {
+  position: relative;
+  margin-bottom: 4rem;
+}
+
+/* Sits beside the first panel, on the empty side. */
+.timeline-heading {
+  position: absolute;
+  top: 2.25rem;
+  width: calc(100% - var(--panel-width) - 3rem);
+  color: var(--heading-color);
+  font-size: 1.9rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.timeline[data-start="left"] .timeline-heading  { right: 0; }
+.timeline[data-start="right"] .timeline-heading { left: 0; }
+
+.connectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.connectors path {
+  fill: none;
+  stroke: var(--line-color);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.connectors circle {
+  fill: var(--subheading-color);
+}
+
+.panel {
+  position: relative;
+  width: var(--panel-width);
+  margin-top: 2.5rem;
+}
+
+.panel:first-child {
+  margin-top: 0;
+}
+
+.panel.side-right {
+  margin-left: auto;
+}
+
+.panel-label {
+  color: var(--subheading-color);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 0.6rem;
 }
 
 .box {
   background: var(--box-bg);
-  border-radius: 12px;
-  padding: 1.5rem 1.75rem;
-  margin-top: 0.75rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.4rem 1.6rem;
   white-space: pre-wrap;   /* keep line breaks typed into the box */
+}
+
+/* Links sit in the empty space beside their panel, level with its top. */
+.panel-links {
+  position: absolute;
+  top: 2rem;
+  width: calc((100% / 56 * 44) - 3rem);   /* the empty side's width */
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+}
+
+.panel.side-right .panel-links { right: calc(100% + 3rem); }
+.panel.side-left .panel-links  { left: calc(100% + 3rem); }
+
+.panel-links h4 {
+  margin: 0 0 0.4rem;
+  color: var(--heading-color);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.panel-links ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel-links li + li {
+  margin-top: 0.35rem;
+}
+
+.panel-links a {
+  color: var(--subheading-color);
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--subheading-color) 35%, transparent);
+}
+
+.panel-links a:hover {
+  border-bottom-color: var(--subheading-color);
+}
+
+/* ---------- Bottom: letter + legislator table ---------- */
+
+.action {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem;
+  align-items: start;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.action .panel-label {
+  text-align: left;
+}
+
+.letter {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-color);
+  background: var(--box-bg);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.4rem;
+}
+
+.letter:focus {
+  outline: 2px solid color-mix(in srgb, var(--subheading-color) 60%, transparent);
+  outline-offset: 2px;
+}
+
+.rep-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--box-bg);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  font-size: 0.95rem;
+}
+
+.rep-table th,
+.rep-table td {
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.rep-table tr:last-child th,
+.rep-table tr:last-child td {
+  border-bottom: none;
+}
+
+.rep-table thead th {
+  color: var(--heading-color);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rep-table tbody th {
+  color: var(--subheading-color);
+  font-weight: 600;
+}
+
+.rep-table td {
+  opacity: 0.45;
 }
 
 /* ============================================================
@@ -157,14 +340,26 @@ h3 {
 
 [data-path] {
   border-radius: 6px;
-  outline: 2px dashed transparent;
+  outline: 1.5px dashed transparent;
   outline-offset: 4px;
-  cursor: text;
   transition: outline-color 0.15s ease;
 }
 
-[data-path]:hover {
-  outline-color: color-mix(in srgb, var(--subheading-color) 45%, transparent);
+[contenteditable] {
+  cursor: text;
+}
+
+[contenteditable]:hover {
+  outline-color: color-mix(in srgb, var(--subheading-color) 40%, transparent);
+}
+
+[contenteditable]:focus {
+  outline: 1.5px solid var(--subheading-color);
+}
+
+.box[data-path] {
+  border-radius: var(--radius);
+  outline-offset: 0;
 }
 
 /* Faint hint inside empty fields so they can still be found and clicked. */
@@ -172,15 +367,6 @@ h3 {
   content: attr(data-placeholder);
   opacity: 0.35;
   font-style: italic;
-}
-
-[data-path]:focus {
-  outline: 2px solid var(--subheading-color);
-}
-
-.box[data-path] {
-  border-radius: 12px;
-  outline-offset: 0;
 }
 
 /* ============================================================
@@ -193,13 +379,15 @@ h3 {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  padding: 0.6rem 0.8rem;
+  padding: 0.6rem 0.75rem;
   background: var(--box-bg);
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 .switch-row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -207,7 +395,7 @@ h3 {
 
 .switch-icon {
   font: inherit;
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   line-height: 1;
   padding: 0;
   background: none;
@@ -232,7 +420,7 @@ h3 {
   padding: 0;
   border: none;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--text-color) 22%, var(--box-bg));
+  background: color-mix(in srgb, var(--text-color) 18%, var(--box-bg));
   cursor: pointer;
   transition: background-color 0.25s ease;
 }
@@ -249,18 +437,12 @@ h3 {
   height: 1.45rem;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   transition: transform 0.25s ease;
 }
 
 .switch[aria-checked="true"] .knob {
   transform: translateX(1.4rem);
-}
-
-/* Temporary drafting switch, set apart from the real ones. */
-.switch-row.dev-only {
-  padding-top: 0.5rem;
-  border-top: 1px dashed color-mix(in srgb, var(--text-color) 30%, transparent);
 }
 
 .switch:focus-visible,
@@ -269,8 +451,38 @@ h3 {
   outline-offset: 2px;
 }
 
+/* Temporary drafting switch, set apart from the real ones. */
+.switch-row.dev-only {
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--hairline);
+}
+
+/* Tooltip, text from "tooltip" in the content file. */
+.switch-row.has-tooltip[data-tooltip]:not([data-tooltip=""])::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 1.1rem);
+  transform: translateY(-50%);
+  width: max-content;
+  max-width: 14rem;
+  padding: 0.45rem 0.7rem;
+  background: var(--heading-color);
+  color: var(--column-bg);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.switch-row.has-tooltip:hover::after {
+  opacity: 1;
+}
+
 /* ============================================================
-   TOOLBAR (theme picker + edit controls)
+   TOOLBAR (dev only: theme picker + edit controls)
    ============================================================ */
 
 .toolbar {
@@ -286,9 +498,10 @@ h3 {
   padding: 0.4rem 0.6rem;
   background: var(--box-bg);
   color: var(--text-color);
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  font-size: 0.85rem;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  font-size: 0.8rem;
 }
 
 .toolbar select,
@@ -296,7 +509,7 @@ h3 {
   font: inherit;
   color: inherit;
   background: transparent;
-  border: 1px solid currentColor;
+  border: 1px solid color-mix(in srgb, var(--text-color) 25%, transparent);
   border-radius: 6px;
   padding: 0.15rem 0.5rem;
   cursor: pointer;
@@ -314,7 +527,11 @@ h3 {
 }
 
 .toolbar button:hover {
-  background: color-mix(in srgb, currentColor 12%, transparent);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+#save-btn:hover {
+  background: color-mix(in srgb, var(--subheading-color) 85%, black);
 }
 
 .toolbar option {
@@ -325,15 +542,45 @@ h3 {
   width: 1px;
   align-self: stretch;
   background: currentColor;
-  opacity: 0.3;
+  opacity: 0.2;
 }
 
 #edit-status {
-  opacity: 0.75;
+  opacity: 0.7;
 }
 
-@media (max-width: 600px) {
+/* ============================================================
+   NARROW SCREENS: one column, straight connectors
+   ============================================================ */
+
+@media (max-width: 720px) {
   .column {
-    padding: 2.5rem 1.25rem 7rem;
+    padding: 2rem 1.25rem 8rem;
+  }
+
+  .timeline-heading {
+    position: static;
+    width: auto;
+    margin-bottom: 1.5rem;
+  }
+
+  .panel,
+  .panel.side-right {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .panel-links {
+    position: static;
+    width: auto;
+    margin-top: 1rem;
+  }
+
+  .action {
+    grid-template-columns: 1fr;
+  }
+
+  .switch-row.has-tooltip::after {
+    display: none;
   }
 }

@@ -26,10 +26,14 @@ const SWITCHES = {
   source: { left: "ai",     right: "human" },
 };
 
+// Which side the first timeline panel sits on; they alternate from there.
+const PANEL_START = "right";
+
 let content = null;
 
 const state = (name) => document.documentElement.dataset[name];
-const draftKey = () => `draft:${state("source")}`;
+// "v2": drafts saved before the mockup layout have a different shape; ignore them.
+const draftKey = () => `draft:v2:${state("source")}`;
 
 /* ============================================================
    CONTENT
@@ -51,57 +55,184 @@ async function loadContent() {
     setStatus(draft ? "unsaved edits" : "click any text to edit");
   } catch (err) {
     console.error(`Could not load ${file}:`, err);
-    document.getElementById("sections").textContent =
-      `Could not load ${file}. Open this page through the local server (see README).`;
+    document.getElementById("panels").textContent =
+      `Could not load ${file}. Start the local server with: python3 serve.py`;
   }
 }
 
-// Builds the sections, then fills every [data-path] element with the
-// text for the current mode.
+// Builds the panels and table from the content, then fills every
+// [data-path] element with the text for the current mode.
 function render() {
-  const container = document.getElementById("sections");
+  buildPanels();
+  buildTable();
+
+  const mode = state("mode");
+  document.querySelectorAll("main [data-path]").forEach((el) => {
+    const value = getPath(el.dataset.path)?.[mode] ?? "";
+    const placeholder = placeholderFor(el.dataset.path);
+    if (el.tagName === "TEXTAREA") {
+      el.value = value;
+      el.placeholder = placeholder;
+      fitTextarea(el);
+    } else {
+      el.textContent = value;
+      el.contentEditable = "plaintext-only";
+      el.spellcheck = true;
+      el.dataset.placeholder = placeholder;
+    }
+  });
+
+  document.querySelector("[data-switch='mode']").dataset.tooltip = content.tooltip?.[mode] ?? "";
+  updateDocumentTitle();
+  drawConnectors();
+}
+
+// One panel per section, alternating sides. A section can have "links",
+// shown in the empty space beside its panel.
+function buildPanels() {
+  const timeline = document.getElementById("timeline");
+  const container = document.getElementById("panels");
+  const first = panelStartSide();
+  const other = first === "right" ? "left" : "right";
+  timeline.dataset.start = first;
   container.replaceChildren();
 
   content.sections.forEach((section, i) => {
-    const el = document.createElement("section");
-    el.className = "section";
-    el.append(makeEditable("h2", `sections.${i}.header`));
-    if ("subheader" in section) el.append(makeEditable("h3", `sections.${i}.subheader`));
+    const panel = document.createElement("article");
+    panel.className = `panel side-${i % 2 === 0 ? first : other}`;
+    panel.append(makeEditable("h3", `sections.${i}.header`, "panel-label"));
+    if ("subheader" in section) panel.append(makeEditable("h4", `sections.${i}.subheader`));
+    panel.append(makeEditable("div", `sections.${i}.text`, "box"));
 
-    const box = makeEditable("div", `sections.${i}.text`);
-    box.classList.add("box");
-    el.append(box);
-
-    container.append(el);
+    if (section.links) {
+      const aside = document.createElement("aside");
+      aside.className = "panel-links";
+      aside.append(makeEditable("h4", `sections.${i}.links.header`));
+      const list = document.createElement("ul");
+      section.links.items.forEach((item, j) => {
+        const link = makeEditable("a", `sections.${i}.links.items.${j}.label`);
+        link.href = item.url || "#";
+        link.target = "_blank";
+        link.rel = "noopener";
+        const li = document.createElement("li");
+        li.append(link);
+        list.append(li);
+      });
+      aside.append(list);
+      panel.append(aside);
+    }
+    container.append(panel);
   });
-
-  const mode = state("mode");
-  document.querySelectorAll("[data-path]").forEach((el) => {
-    el.textContent = getPath(el.dataset.path)?.[mode] ?? "";
-    el.contentEditable = "plaintext-only";
-    el.spellcheck = true;
-    el.dataset.placeholder = placeholderFor(el.dataset.path);
-  });
-
-  updateDocumentTitle();
 }
 
-function makeEditable(tag, path) {
+function buildTable() {
+  const table = document.getElementById("rep-table");
+  const { columns, rows } = content.action;
+  table.replaceChildren();
+
+  const head = table.createTHead().insertRow();
+  head.append(document.createElement("th")); // corner cell
+  columns.forEach((_, c) => head.append(makeEditable("th", `action.columns.${c}`)));
+
+  const body = table.createTBody();
+  rows.forEach((_, r) => {
+    const row = body.insertRow();
+    const label = makeEditable("th", `action.rows.${r}`);
+    label.scope = "row";
+    row.append(label);
+    // Filled in later (e.g. by a legislator lookup).
+    columns.forEach(() => (row.insertCell().textContent = "—"));
+  });
+}
+
+// Grow a textarea to fit its text, so the whole letter shows without scrolling.
+function fitTextarea(el) {
+  el.style.height = "auto";
+  el.style.height = `${el.scrollHeight + 2}px`;
+}
+
+function makeEditable(tag, path, className) {
   const el = document.createElement(tag);
   el.dataset.path = path;
+  if (className) el.className = className;
   return el;
 }
 
-// Shown faintly in empty fields: "sections.1.subheader" -> "Empty sub header"
+// Shown faintly in empty fields: "sections.1.header" -> "Empty header"
 function placeholderFor(path) {
-  const field = path.split(".").pop();
-  const names = { title: "title", subtitle: "page sub header", header: "header",
-                  subheader: "sub header", text: "text box" };
+  const field = path.split(".").filter((k) => isNaN(k)).pop();
+  const names = {
+    title: "title", subtitle: "page sub header", intro: "intro",
+    timelineHeading: "timeline heading", header: "header", subheader: "sub header",
+    text: "text box", label: "link", letterHeader: "letter header",
+    letter: "letter", tableHeader: "table header", columns: "column", rows: "row",
+  };
   return `Empty ${names[field] ?? field}`;
 }
 
 function updateDocumentTitle() {
   document.title = content.title?.[state("mode")] || "USGovMod";
+}
+
+// ?start=left or ?start=right in the URL, otherwise PANEL_START.
+function panelStartSide() {
+  const fromUrl = new URLSearchParams(location.search).get("start");
+  return ["left", "right"].includes(fromUrl) ? fromUrl : PANEL_START;
+}
+
+/* ---------- Connector lines between panels ---------- */
+
+// From the inner side of each panel's box, across the gap, then down into
+// the next panel's label. On narrow screens (panels stacked), a straight
+// line down the middle.
+function drawConnectors() {
+  const svg = document.getElementById("connectors");
+  const timeline = document.getElementById("timeline");
+  const origin = timeline.getBoundingClientRect();
+  const panels = [...document.querySelectorAll("#panels .panel")];
+  const NS = "http://www.w3.org/2000/svg";
+  const r = 14; // corner radius of the bend
+  svg.replaceChildren();
+
+  const rect = (el) => {
+    const b = el.getBoundingClientRect();
+    return { left: b.left - origin.left, right: b.right - origin.left,
+             top: b.top - origin.top, bottom: b.bottom - origin.top,
+             width: b.width, height: b.height };
+  };
+  const dot = (x, y) => {
+    const c = document.createElementNS(NS, "circle");
+    Object.entries({ cx: x, cy: y, r: 3.5 }).forEach(([k, v]) => c.setAttribute(k, v));
+    svg.append(c);
+  };
+
+  for (let i = 0; i < panels.length - 1; i++) {
+    const from = rect(panels[i].querySelector(".box"));
+    const toPanel = rect(panels[i + 1]);
+    const endX = toPanel.left + toPanel.width / 2;
+    const endY = toPanel.top - 6;
+    let d;
+
+    const stacked = Math.abs((from.left + from.width / 2) - endX) < 40;
+    if (stacked) {
+      // Start below the whole panel, so the line skips any links box under it.
+      const x = from.left + from.width / 2;
+      const startY = rect(panels[i]).bottom + 6;
+      d = `M ${x} ${startY} V ${endY}`;
+      dot(x, startY);
+    } else {
+      const goingRight = endX > from.right;
+      const startX = goingRight ? from.right : from.left;
+      const startY = Math.max(from.top + 24, Math.min(from.bottom - 40, endY - 2 * r - 24));
+      const dir = goingRight ? 1 : -1;
+      d = `M ${startX} ${startY} H ${endX - dir * r} Q ${endX} ${startY} ${endX} ${startY + r} V ${endY}`;
+      dot(startX, startY);
+    }
+    const path = document.createElementNS(NS, "path");
+    path.setAttribute("d", d);
+    svg.append(path);
+    dot(endX, endY);
+  }
 }
 
 /* ---------- Editing ---------- */
@@ -114,11 +245,18 @@ function getPath(path) {
 function onEdit(event) {
   const el = event.target.closest("[data-path]");
   if (!el) return;
-  // Browsers leave a stray line break when a field is emptied; clear it so
-  // the placeholder shows again.
-  if (el.innerText.trim() === "") el.textContent = "";
+  let value;
+  if (el.tagName === "TEXTAREA") {
+    value = el.value;
+    fitTextarea(el);
+  } else {
+    // Browsers leave a stray line break when a field is emptied; clear it so
+    // the placeholder shows again.
+    if (el.innerText.trim() === "") el.textContent = "";
+    value = el.innerText;
+  }
 
-  getPath(el.dataset.path)[state("mode")] = el.innerText;
+  getPath(el.dataset.path)[state("mode")] = value;
   if (el.dataset.path === "title") updateDocumentTitle();
   localStorage.setItem(draftKey(), JSON.stringify(content));
   setStatus("unsaved edits");
@@ -274,6 +412,8 @@ function setUpSwitches() {
 setUpSwitches();
 setUpThemePicker();
 document.querySelector("main").addEventListener("input", onEdit);
+// Redraw the connector lines whenever anything changes size.
+new ResizeObserver(() => drawConnectors()).observe(document.getElementById("timeline"));
 document.getElementById("download-btn").addEventListener("click", downloadJson);
 document.getElementById("reset-btn").addEventListener("click", resetContent);
 setUpSaving();

@@ -4,47 +4,131 @@
     "nerd": "USGovMod"
   },
   "subtitle": {
-    "normal": "Page sub header (normal)",
-    "nerd": "Page sub header (nerd)"
+    "normal": "A patch for corporate money in our elections.",
+    "nerd": "Proposed patch notes for the U.S. political system."
+  },
+  "tooltip": {
+    "normal": "Nerd mode: same story, more legal detail.",
+    "nerd": "Normal mode: the short version."
+  },
+  "intro": {
+    "normal": "Corporations can spend too much money in our elections. Especially as AI puts pressure on the economy, we the people need to have more say with our elected representatives than massive companies do.",
+    "nerd": "Since Citizens United v. FEC (2010), corporations can spend unlimited amounts on independent political expenditures. As AI reshapes the economy, that spending power matters more, not less. Voters, not corporate treasuries, should have the strongest voice with the people they elect."
+  },
+  "timelineHeading": {
+    "normal": "How we got here",
+    "nerd": "How we got here: a short legal history"
   },
   "sections": [
     {
       "header": {
-        "normal": "Intro header (normal)",
-        "nerd": "Intro header (nerd)"
+        "normal": "Background",
+        "nerd": "Background: common law"
       },
       "text": {
-        "normal": "Intro text box (normal)",
-        "nerd": "Intro text box (nerd)"
+        "normal": "We have a common law system. That means we're kind of making stuff up as we go. If you've ever wondered why our justice system cares so much about tradition and precedent, this is why. Those are the only things holding our society together.",
+        "nerd": "The U.S. inherited England's common law system. Much of our law comes from judges' rulings rather than statutes, and courts follow earlier rulings under the principle of stare decisis (\"let the decision stand\"). Because so much rests on precedent, courts are reluctant to overturn it, even when the original reasoning looks shaky today."
       }
     },
     {
       "header": {
-        "normal": "Body header (normal)",
-        "nerd": "Body header (nerd)"
-      },
-      "subheader": {
-        "normal": "Body sub header (normal)",
-        "nerd": "Body sub header (nerd)"
+        "normal": "Pretending to be human",
+        "nerd": "Corporate personhood"
       },
       "text": {
-        "normal": "Body text box (normal)",
-        "nerd": "Body text box (nerd)"
+        "normal": "One of the oddities to come out of our legal tradition is treating corporations like people. The old English legal system only let people sign contracts, own and sell property, and take other legal actions. When the government wanted companies to exist, that created a problem.\n\nThey solved it by inventing a legal concept called an \"artificial person.\" A company could do people stuff, like signing contracts and owning property, because according to the law it was a person. At least, an artificial one.",
+        "nerd": "English law treated corporations as legal persons for centuries, and American courts adopted the idea early. In Trustees of Dartmouth College v. Woodward (1819), Chief Justice John Marshall called a corporation \"an artificial being, invisible, intangible, and existing only in contemplation of law,\" a creature of the charter that creates it.\n\nIn Santa Clara County v. Southern Pacific Railroad (1886), a note by the court reporter stated that corporations are persons under the Fourteenth Amendment, and later courts treated that as settled. Legal personhood lets a corporation sue, be sued, sign contracts and own property in its own name."
       }
     },
     {
       "header": {
-        "normal": "Email header (normal)",
-        "nerd": "Email header (nerd)"
-      },
-      "subheader": {
-        "normal": "Email sub header (normal)",
-        "nerd": "Email sub header (nerd)"
+        "normal": "Citizens United",
+        "nerd": "Citizens United v. FEC (2010)"
       },
       "text": {
-        "normal": "Email text box (normal)",
-        "nerd": "Email text box (nerd)"
+        "normal": "But why does that mean we have to let them spend absurd amounts of money in our elections? Well, in Citizens United, the Supreme Court decided that being an artificial person meant corporations had constitutionally protected rights, like actual people do. That seems like a bit of a stretch to me, but I wasn't in charge at the time.",
+        "nerd": "In Citizens United v. FEC, the Supreme Court ruled 5–4 that the government cannot limit independent political spending by corporations, unions and other associations. The majority's reasoning rested on the First Amendment: political speech doesn't lose protection because the speaker is a corporation. It built on First National Bank of Boston v. Bellotti (1978).\n\nLater in 2010, SpeechNow.org v. FEC applied that logic to groups that only make independent expenditures, which created super PACs. In 2012, the Court struck down Montana's century-old ban on corporate election spending in American Tradition Partnership v. Bullock."
+      }
+    },
+    {
+      "header": {
+        "normal": "The new law",
+        "nerd": "Redefining corporate powers"
+      },
+      "text": {
+        "normal": "We need a new paradigm. In our legal system, a corporation is a legal entity defined by the state. Hawaii and Montana just passed laws that redefine corporations as legal entities that can do everything they could before, except spend money on politics.\n\nYou don't need a law that stops dangerous political spending if a corporation is a thing that can't do political spending in the first place.",
+        "nerd": "Corporations exist only because states charter them, and each state decides which powers its corporations get. The Montana Plan, built on the Center for American Progress's \"Corporate Power Reset\" theory, uses that: instead of limiting what corporations say, it changes what they are. Election spending is simply not among the powers the state grants.\n\nHawaii enacted SB 2471 in 2026 (in effect July 1, 2027). Montana voters approved Initiative 194 on November 3, 2026, with about 65% of the vote. Montana's measure is already being challenged in federal court, and the question will likely reach the Supreme Court."
+      },
+      "links": {
+        "header": {
+          "normal": "Links",
+          "nerd": "Links"
+        },
+        "items": [
+          {
+            "label": {
+              "normal": "Montana Initiative 194 (voter guide)",
+              "nerd": "Montana Initiative 194 (voter guide)"
+            },
+            "url": "https://dailymontanan.com/voter-guides/ballot-measures/initiative-194/"
+          },
+          {
+            "label": {
+              "normal": "Hawaii SB 2471 (news)",
+              "nerd": "Hawaii SB 2471 (news)"
+            },
+            "url": "https://dailymontanan.com/2026/06/17/hawaii-enacts-law-modeled-on-montana-plan/"
+          }
+        ]
+      }
+    },
+    {
+      "header": {
+        "normal": "What we can do",
+        "nerd": "What we can do: start with your state"
+      },
+      "text": {
+        "normal": "With the disruptions to our society caused by new technology like AI, and the breaking of our economic order, we cannot have our politicians beholden to massive corporate bank accounts for their political survival. Fixing this gives us the best chance of rebuilding our systems to work for normal people.",
+        "nerd": "States charter corporations, so each state can adopt this fix on its own, by statute, constitutional amendment or ballot initiative, without waiting for Congress. Similar proposals are moving in other states. Your most direct lever is your state legislators: ask them to follow Hawaii and Montana."
       }
     }
-  ]
+  ],
+  "action": {
+    "letterHeader": {
+      "normal": "Write your state legislators",
+      "nerd": "Draft a letter to your state legislators"
+    },
+    "letter": {
+      "normal": "Dear [Senator/Representative] [Name],\n\nI'm a constituent in your district, and I'm asking you to support legislation that redefines the powers of corporations in our state so they can no longer spend money in our elections, as Hawaii and Montana have done.\n\nCorporations are created by the state, and the state decides what they're allowed to do. Political spending shouldn't be one of those things. Voters should have more say with our representatives than corporate bank accounts do.\n\nThank you for your time. I'd appreciate knowing where you stand.\n\nSincerely,\n[Your name]\n[Your address]",
+      "nerd": "Dear [Senator/Representative] [Name],\n\nI'm a constituent in your district. I'm asking you to support legislation that redefines the powers our state grants to corporations so that spending in elections is not among them, following Hawaii's SB 2471 (2026) and Montana's Initiative 194 (2026).\n\nCorporations exist because the state charters them, and the state decides what powers they hold. Rather than regulating corporate political speech, this approach simply declines to grant the power to spend on elections in the first place.\n\nThank you for your time. I'd appreciate knowing where you stand.\n\nSincerely,\n[Your name]\n[Your address]"
+    },
+    "tableHeader": {
+      "normal": "Your state legislators",
+      "nerd": "Your state legislators"
+    },
+    "columns": [
+      {
+        "normal": "Name",
+        "nerd": "Name"
+      },
+      {
+        "normal": "State",
+        "nerd": "State"
+      },
+      {
+        "normal": "Phone",
+        "nerd": "Phone"
+      }
+    ],
+    "rows": [
+      {
+        "normal": "Senator",
+        "nerd": "Senator"
+      },
+      {
+        "normal": "Representative",
+        "nerd": "Representative"
+      }
+    ]
+  }
 }

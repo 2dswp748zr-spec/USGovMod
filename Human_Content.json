@@ -1,9 +1,21 @@
 {
   "title": {
+    "normal": "Normal Title",
+    "nerd": "Nerd Title"
+  },
+  "subtitle": {
     "normal": "",
     "nerd": ""
   },
-  "subtitle": {
+  "tooltip": {
+    "normal": "",
+    "nerd": ""
+  },
+  "intro": {
+    "normal": "",
+    "nerd": ""
+  },
+  "timelineHeading": {
     "normal": "",
     "nerd": ""
   },
@@ -23,7 +35,13 @@
         "normal": "",
         "nerd": ""
       },
-      "subheader": {
+      "text": {
+        "normal": "",
+        "nerd": ""
+      }
+    },
+    {
+      "header": {
         "normal": "",
         "nerd": ""
       },
@@ -37,7 +55,35 @@
         "normal": "",
         "nerd": ""
       },
-      "subheader": {
+      "text": {
+        "normal": "",
+        "nerd": ""
+      },
+      "links": {
+        "header": {
+          "normal": "",
+          "nerd": ""
+        },
+        "items": [
+          {
+            "label": {
+              "normal": "",
+              "nerd": ""
+            },
+            "url": ""
+          },
+          {
+            "label": {
+              "normal": "",
+              "nerd": ""
+            },
+            "url": ""
+          }
+        ]
+      }
+    },
+    {
+      "header": {
         "normal": "",
         "nerd": ""
       },
@@ -46,5 +92,43 @@
         "nerd": ""
       }
     }
-  ]
+  ],
+  "action": {
+    "letterHeader": {
+      "normal": "",
+      "nerd": ""
+    },
+    "letter": {
+      "normal": "",
+      "nerd": ""
+    },
+    "tableHeader": {
+      "normal": "",
+      "nerd": ""
+    },
+    "columns": [
+      {
+        "normal": "",
+        "nerd": ""
+      },
+      {
+        "normal": "",
+        "nerd": ""
+      },
+      {
+        "normal": "",
+        "nerd": ""
+      }
+    ],
+    "rows": [
+      {
+        "normal": "",
+        "nerd": ""
+      },
+      {
+        "normal": "",
+        "nerd": ""
+      }
+    ]
+  }
 }

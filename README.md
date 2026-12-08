@@ -32,9 +32,21 @@ mode:
 "title": { "normal": "...", "nerd": "..." }
 ```
 
-Sections come from the `sections` list. Each has a `header`, an optional
-`subheader` and a `text` box. Add a section by adding an entry to that list
-in both files.
+Top-level keys, in page order:
+
+| Key | What it fills |
+| --- | --- |
+| `title`, `subtitle` | Page title (also the browser tab) and the line under it |
+| `tooltip` | Hover text on the normal/nerd switch |
+| `intro` | Opening paragraph |
+| `timelineHeading` | "How we got here", beside the first panel |
+| `sections` | Zigzag panels: `header`, `text`, optional `links` (`header` + `items` of `label`/`url`) |
+| `action` | Bottom area: `letterHeader`, `letter` (the email draft), `tableHeader`, table `columns` and `rows` |
+
+Add a panel by adding an entry to `sections` in both files; the panels
+alternate sides and the connector lines are drawn automatically.
+`PANEL_START` in `js/main.js` sets which side the first panel is on
+(`?start=left` in the URL to compare).
 
 ## Editing text on the page
 
