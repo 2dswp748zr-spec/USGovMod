@@ -42,7 +42,12 @@ While the wording is being workshopped, every piece of text is editable: click
 it and type. Edits go to the text for the mode you're in (normal or nerd) and
 are kept as a draft in your browser (localStorage), one draft per file, so a
 refresh won't lose them. They are **not** written to the JSON file
-automatically: click **Download JSON** and replace the file with the download.
+automatically. To keep them:
+
+- **Save** (or Ctrl+S) writes them straight into the JSON file. Only shown
+  when `serve.py` is running.
+- **Download JSON** saves a copy to your Downloads folder instead.
+
 **Reset** throws the current file's draft away and reloads the file.
 
 ## Switch box
@@ -76,3 +81,12 @@ The Theme menu in the bottom-right toolbar can still pick any theme
 `js/main.js`; themes are defined in `css/style.css`, each with six colors:
 page background, column background, box background, heading, subheading and
 text.
+
+## Before launch: remove the dev tools
+
+These exist only for drafting and should not ship:
+
+- [ ] Save button: `#save-btn` in `index.html`, `saveToFile` / `setUpSaving` in `js/main.js`
+- [ ] AI/human `source` switch row in `index.html` and `SWITCHES.source` in `js/main.js`
+- [ ] On-page editing, toolbar status, Download JSON and Reset
+- [ ] `serve.py` can stay for local previews, but the public host won't run it

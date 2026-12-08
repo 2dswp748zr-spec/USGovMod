@@ -302,6 +302,17 @@ h3 {
   cursor: pointer;
 }
 
+.toolbar button[hidden] {
+  display: none;
+}
+
+#save-btn {
+  background: var(--subheading-color);
+  border-color: var(--subheading-color);
+  color: var(--box-bg);
+  font-weight: 600;
+}
+
 .toolbar button:hover {
   background: color-mix(in srgb, currentColor 12%, transparent);
 }

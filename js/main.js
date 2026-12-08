@@ -133,6 +133,42 @@ function downloadJson() {
   URL.revokeObjectURL(link.href);
 }
 
+// DEV ONLY: serve.py accepts PUT /<file>.json. Remove with serve.py before launch.
+async function saveToFile() {
+  const file = SOURCES[state("source")];
+  try {
+    const response = await fetch(file, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(content),
+    });
+    if (!response.ok) throw new Error((await response.json()).error ?? `HTTP ${response.status}`);
+    localStorage.removeItem(draftKey()); // the file now matches the page
+    setStatus(`saved ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`);
+  } catch (err) {
+    console.error("Save failed:", err);
+    setStatus(`save failed (${err.message}); try Download JSON`);
+  }
+}
+
+// Shows the Save button only when the dev server says saving works.
+async function setUpSaving() {
+  try {
+    const response = await fetch("_dev/save", { cache: "no-store" });
+    if (!response.ok) return;
+    document.getElementById("save-btn").hidden = false;
+    document.getElementById("save-btn").addEventListener("click", saveToFile);
+    document.addEventListener("keydown", (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key === "s") {
+        event.preventDefault();
+        saveToFile();
+      }
+    });
+  } catch {
+    // No dev server (e.g. the public site): keep the button hidden.
+  }
+}
+
 async function resetContent() {
   const file = SOURCES[state("source")];
   if (!confirm(`Discard your on-page edits and reload ${file}?`)) return;
@@ -240,4 +276,5 @@ setUpThemePicker();
 document.querySelector("main").addEventListener("input", onEdit);
 document.getElementById("download-btn").addEventListener("click", downloadJson);
 document.getElementById("reset-btn").addEventListener("click", resetContent);
+setUpSaving();
 loadContent();
