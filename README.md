@@ -36,3 +36,14 @@ Pick a theme from the dropdown in the bottom-right toolbar (it's remembered), or
 add `?theme=midnight` to the URL. Themes are defined in `css/style.css`; each
 sets six colors: page background, column background, box background, heading,
 subheading and text.
+
+## Switch box
+
+The box in the top-right of the column holds page switches. The first one
+picks **normal** 🙂 or **nerd** 🤓 mode; the choice is remembered, and
+`?mode=nerd` in the URL forces it. The switch sets `<html data-mode="...">`,
+so CSS can show or hide things per mode, e.g.
+`[data-mode="normal"] .nerd-only { display: none; }`. Nothing uses it yet.
+
+To add a switch: copy a `.switch-row` in `index.html` and add its two values
+to `SWITCHES` in `js/main.js`.

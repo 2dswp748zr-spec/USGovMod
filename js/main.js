@@ -126,9 +126,49 @@ function setUpThemePicker() {
   select.addEventListener("change", () => applyTheme(select.value));
 }
 
+/* ---------- Switch box ---------- */
+
+// Each switch row has a left value, a right value and sets
+// <html data-NAME="value">, so CSS can react to it, e.g.
+//   [data-mode="nerd"] .something { ... }
+const SWITCHES = {
+  mode: { left: "normal", right: "nerd" },
+};
+
+function setSwitch(name, value) {
+  const { left, right } = SWITCHES[name];
+  const row = document.querySelector(`[data-switch="${name}"]`);
+  document.documentElement.dataset[name] = value;
+  localStorage.setItem(`switch:${name}`, value);
+  row.querySelector(".switch").setAttribute("aria-checked", String(value === right));
+  row.querySelectorAll(".switch-icon").forEach((icon) =>
+    icon.classList.toggle("active", icon.dataset.value === value)
+  );
+}
+
+function setUpSwitches() {
+  Object.entries(SWITCHES).forEach(([name, { left, right }]) => {
+    const row = document.querySelector(`[data-switch="${name}"]`);
+    // ?mode=nerd in the URL wins, then the saved choice, then the left side.
+    const fromUrl = new URLSearchParams(location.search).get(name);
+    const saved = localStorage.getItem(`switch:${name}`);
+    setSwitch(name, [fromUrl, saved].find((v) => v === left || v === right) || left);
+
+    // The toggle flips sides; clicking an icon picks that side.
+    row.querySelector(".switch").addEventListener("click", () => {
+      const current = document.documentElement.dataset[name];
+      setSwitch(name, current === right ? left : right);
+    });
+    row.querySelectorAll(".switch-icon").forEach((icon) =>
+      icon.addEventListener("click", () => setSwitch(name, icon.dataset.value))
+    );
+  });
+}
+
 /* ---------- Start ---------- */
 
 setUpThemePicker();
+setUpSwitches();
 document.querySelector("main").addEventListener("input", onEdit);
 document.getElementById("download-btn").addEventListener("click", downloadJson);
 document.getElementById("reset-btn").addEventListener("click", resetContent);

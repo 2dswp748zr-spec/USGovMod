@@ -19,8 +19,18 @@
 
   <main class="column">
     <header class="intro">
-      <h1 data-path="title"></h1>
-      <p class="subtitle" data-path="subtitle"></p>
+      <div class="titles">
+        <h1 data-path="title"></h1>
+        <p class="subtitle" data-path="subtitle"></p>
+      </div>
+
+      <div class="switch-box" aria-label="Page options">
+        <div class="switch-row" data-switch="mode">
+          <button type="button" class="switch-icon" data-value="normal" title="Normal mode" aria-label="Normal mode">🙂</button>
+          <button type="button" class="switch" role="switch" aria-label="Nerd mode"><span class="knob"></span></button>
+          <button type="button" class="switch-icon" data-value="nerd" title="Nerd mode" aria-label="Nerd mode">🤓</button>
+        </div>
+      </div>
     </header>
 
     <div id="sections"></div>
