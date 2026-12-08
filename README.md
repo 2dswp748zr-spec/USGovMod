@@ -3,8 +3,8 @@
 A single-page site that explains a political issue and ends with an email
 draft readers can send to their elected representatives.
 
-All page text lives in `content.json`; `js/main.js` loads it and fills any
-element marked `data-content="key"`.
+All page text lives in JSON files; `js/main.js` loads one and fills any
+element marked `data-path="..."`.
 
 ## Run it locally
 
@@ -12,38 +12,67 @@ Browsers block `fetch()` on pages opened straight from disk (`file://`), so
 serve the folder instead:
 
 ```bash
-python3 -m http.server 8000
+python3 serve.py
 ```
 
-Then open <http://localhost:8000>.
+Then open <http://localhost:8000>. `serve.py` is `python3 -m http.server`
+plus a no-cache header, so a normal refresh always shows your latest changes.
+
+## Content files
+
+| File | What it is |
+| --- | --- |
+| `AI_Content.json` | Draft text written with AI help |
+| `Human_Content.json` | Text written entirely by hand; starts empty |
+
+Both have the same structure. Every text field holds two versions, one per
+mode:
+
+```json
+"title": { "normal": "...", "nerd": "..." }
+```
+
+Sections come from the `sections` list. Each has a `header`, an optional
+`subheader` and a `text` box. Add a section by adding an entry to that list
+in both files.
 
 ## Editing text on the page
 
 While the wording is being workshopped, every piece of text is editable: click
-it and type. Edits are kept as a draft in your browser (localStorage), so a
-refresh won't lose them, but they are **not** written to `content.json`
-automatically. When you're happy, click **Download JSON** and replace
-`content.json` with the downloaded file. **Reset** throws the draft away and
-reloads `content.json`.
-
-Sections come from the `sections` list in `content.json`. Each one has a
-`header`, an optional `subheader` and a `text` box. Add a section by adding an
-entry to that list.
-
-## Themes
-
-Pick a theme from the dropdown in the bottom-right toolbar (it's remembered), or
-add `?theme=midnight` to the URL. Themes are defined in `css/style.css`; each
-sets six colors: page background, column background, box background, heading,
-subheading and text.
+it and type. Edits go to the text for the mode you're in (normal or nerd) and
+are kept as a draft in your browser (localStorage), one draft per file, so a
+refresh won't lose them. They are **not** written to the JSON file
+automatically: click **Download JSON** and replace the file with the download.
+**Reset** throws the current file's draft away and reloads the file.
 
 ## Switch box
 
-The box in the top-right of the column holds page switches. The first one
-picks **normal** 🙂 or **nerd** 🤓 mode; the choice is remembered, and
-`?mode=nerd` in the URL forces it. The switch sets `<html data-mode="...">`,
-so CSS can show or hide things per mode, e.g.
-`[data-mode="normal"] .nerd-only { display: none; }`. Nothing uses it yet.
+The box in the top-right of the column holds the page switches. Each choice
+is remembered and can be forced from the URL (e.g. `?mode=nerd&scheme=dark`).
 
-To add a switch: copy a `.switch-row` in `index.html` and add its two values
-to `SWITCHES` in `js/main.js`.
+| Switch | Left | Right | Effect |
+| --- | --- | --- | --- |
+| `scheme` | ☀️ light | 🌙 dark | Picks the default theme |
+| `mode` | 🙂 normal | 🤓 nerd | Shows that mode's text; picks the default theme |
+| `source` | 🤖 AI | ✍️ human | Which content file to show. **Temporary**, remove before launch |
+
+Each switch sets `<html data-NAME="value">`, so CSS can react to it, e.g.
+`[data-mode="normal"] .nerd-only { display: none; }`.
+
+To add a switch: copy a `.switch-row` in `index.html`, add its two values to
+`SWITCHES` in `js/main.js`, and say what it does in `onSwitchChanged`.
+
+## Themes
+
+Flipping the light/dark or normal/nerd switch applies a default theme:
+
+| | Light | Dark |
+| --- | --- | --- |
+| Normal | Civic | Midnight |
+| Nerd | Slate | Dusk |
+
+The Theme menu in the bottom-right toolbar can still pick any theme
+(`?theme=sage` works too). Defaults are set in `DEFAULT_THEMES` in
+`js/main.js`; themes are defined in `css/style.css`, each with six colors:
+page background, column background, box background, heading, subheading and
+text.
