@@ -3,15 +3,16 @@
    ============================================================ */
 
 // Theme names must match the [data-theme="..."] blocks in css/style.css.
-const THEMES = ["civic", "midnight", "sage", "parchment", "slate", "dusk", "sky", "lavender"];
+const THEMES = ["civic", "midnight", "sage", "parchment", "slate", "dusk", "sky", "lavender",
+                "midnight-new", "dusk-new"];
 // Marked "(new)" in the Theme menu while they're being tried out.
-const NEW_THEMES = ["sky", "lavender"];
+const NEW_THEMES = ["sky", "lavender", "midnight-new", "dusk-new"];
 
 // Theme picked automatically when the mode or light/dark switch changes.
 // The Theme menu can still override it.
 const DEFAULT_THEMES = {
-  normal: { light: "civic", dark: "midnight" },
-  nerd:   { light: "slate", dark: "dusk" },
+  normal: { light: "sky",      dark: "midnight-new" },
+  nerd:   { light: "lavender", dark: "dusk-new" },
 };
 
 // Content files. The "source" switch picks between them (temporary, for drafting).
@@ -190,8 +191,8 @@ function panelStartSide() {
 
 /* ---------- Connector lines between panels ---------- */
 
-// From the inner side of each panel's box, across the gap, then down into
-// the next panel's label. On narrow screens (panels stacked), a straight
+// From the middle of the inner side of each panel's box, across the gap,
+// then down into the next panel's label. On narrow screens (panels stacked), a straight
 // line down the middle.
 function drawConnectors() {
   const svg = document.getElementById("connectors");
@@ -231,7 +232,15 @@ function drawConnectors() {
     } else {
       const goingRight = endX > from.right;
       const startX = goingRight ? from.right : from.left;
-      const startY = Math.max(from.top + 24, Math.min(from.bottom - 40, endY - 2 * r - 24));
+      // Middle of the box, moved down past anything sitting in the gap
+      // beside it (the timeline heading, a links box) so the line doesn't cross it.
+      let startY = from.top + from.height / 2;
+      const inGap = [...panels[i].querySelectorAll(".panel-links")];
+      if (i === 0) inGap.push(timeline.querySelector(".timeline-heading"));
+      inGap.map(rect).forEach((o) => {
+        if (startY > o.top - 12 && startY < o.bottom + 12) startY = o.bottom + 16;
+      });
+      startY = Math.min(startY, from.bottom - 16);
       const dir = goingRight ? 1 : -1;
       d = `M ${startX} ${startY} H ${endX - dir * r} Q ${endX} ${startY} ${endX} ${startY + r} V ${endY}`;
       dot(startX, startY);
@@ -346,7 +355,9 @@ function setUpThemePicker() {
   THEMES.forEach((name) => {
     const option = document.createElement("option");
     option.value = name;
-    option.textContent = name[0].toUpperCase() + name.slice(1) +
+    // "midnight-new" -> "Midnight (new)"
+    const base = name.replace(/-new$/, "");
+    option.textContent = base[0].toUpperCase() + base.slice(1) +
       (NEW_THEMES.includes(name) ? " (new)" : "");
     select.append(option);
   });

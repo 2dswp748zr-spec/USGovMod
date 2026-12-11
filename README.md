@@ -86,8 +86,11 @@ Flipping the light/dark or normal/nerd switch applies a default theme:
 
 | | Light | Dark |
 | --- | --- | --- |
-| Normal | Civic | Midnight |
-| Nerd | Slate | Dusk |
+| Normal | Sky | Midnight (new) |
+| Nerd | Lavender | Dusk (new) |
+
+Midnight (new) and Dusk (new) are one-hue dark versions of Sky and Lavender;
+the original Midnight and Dusk are still in the menu for comparison.
 
 The Theme menu in the bottom-right toolbar can still pick any theme
 (`?theme=sage` works too). Defaults are set in `DEFAULT_THEMES` in

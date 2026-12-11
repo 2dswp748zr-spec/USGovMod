@@ -80,6 +80,27 @@
   --text-color:     #2f2938;
 }
 
+/* Dark copies of Sky and Lavender: one hue each, like their light versions.
+   The originals (Midnight, Dusk) are kept above for comparison. */
+
+[data-theme="midnight-new"] {   /* Dark blue, all one hue: dark mode for normal */
+  --page-bg:        #0a1726;
+  --column-bg:      #0f2034;
+  --box-bg:         #162c46;
+  --heading-color:  #e2eefa;
+  --subheading-color: #80b6ea;
+  --text-color:     #c4d5e7;
+}
+
+[data-theme="dusk-new"] {       /* Dark purple, all one hue: dark mode for nerd */
+  --page-bg:        #150f27;
+  --column-bg:      #1e1735;
+  --box-bg:         #2a2046;
+  --heading-color:  #eee6fb;
+  --subheading-color: #b69cf0;
+  --text-color:     #d5cbe9;
+}
+
 /* ============================================================
    SHARED LOOK
    "Sleek": hairline borders and soft, low shadows, both derived
@@ -177,6 +198,7 @@ h1 {
   font-weight: 750;
   letter-spacing: -0.02em;
   line-height: 1.2;
+  text-align: center;
 }
 
 .timeline[data-start="left"] .timeline-heading  { right: 0; }
@@ -222,8 +244,8 @@ h1 {
 
 .panel-label {
   color: var(--subheading-color);
-  font-size: 0.8rem;
-  font-weight: 650;
+  font-size: 0.95rem;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-align: center;
@@ -254,10 +276,11 @@ h1 {
   border-bottom-right-radius: 0;
 }
 
-/* Links sit in the empty space beside their panel, level with its top. */
+/* Links sit in the empty space beside their panel, centered on it vertically. */
 .panel-links {
   position: absolute;
-  top: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
   width: calc((100% / 56 * 44) - 3rem);   /* the empty side's width */
   padding: 1rem 1.25rem;
   border: 1px solid var(--hairline);
@@ -375,22 +398,18 @@ h1 {
 
 /* ============================================================
    EDITABLE TEXT
-   Dashed outline on hover, solid while typing.
+   Solid outline while typing; nothing on hover.
    ============================================================ */
 
 [data-path] {
   border-radius: 6px;
-  outline: 1.5px dashed transparent;
+  outline: 1.5px solid transparent;
   outline-offset: 4px;
   transition: outline-color 0.15s ease;
 }
 
 [contenteditable] {
   cursor: text;
-}
-
-[contenteditable]:hover {
-  outline-color: color-mix(in srgb, var(--subheading-color) 40%, transparent);
 }
 
 [contenteditable]:focus {
@@ -637,6 +656,7 @@ h1 {
 
   .panel-links {
     position: static;
+    transform: none;
     width: auto;
     margin-top: 1rem;
   }
