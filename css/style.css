@@ -62,7 +62,7 @@
 
 /* ---------- New themes (marked "(new)" in the menu) ---------- */
 
-[data-theme="sky"] {            /* From the mockup: light blue, for normal mode */
+[data-theme="sky"] {            /* From the mockup: light blue, for medium and normal */
   --page-bg:        #cfe3f3;
   --column-bg:      #eef5fb;
   --box-bg:         #ffffff;
@@ -71,7 +71,7 @@
   --text-color:     #26323d;
 }
 
-[data-theme="lavender"] {       /* From the mockup: light purple, for nerd mode */
+[data-theme="lavender"] {       /* From the mockup: light purple, for in-depth */
   --page-bg:        #ddd3ef;
   --column-bg:      #f4f0fa;
   --box-bg:         #ffffff;
@@ -83,7 +83,7 @@
 /* Dark copies of Sky and Lavender: one hue each, like their light versions.
    The originals (Midnight, Dusk) are kept above for comparison. */
 
-[data-theme="midnight-new"] {   /* Dark blue, all one hue: dark mode for normal */
+[data-theme="midnight-new"] {   /* Dark blue, all one hue: dark mode for medium and normal */
   --page-bg:        #0a1726;
   --column-bg:      #0f2034;
   --box-bg:         #162c46;
@@ -92,7 +92,7 @@
   --text-color:     #c4d5e7;
 }
 
-[data-theme="dusk-new"] {       /* Dark purple, all one hue: dark mode for nerd */
+[data-theme="dusk-new"] {       /* Dark purple, all one hue: dark mode for in-depth */
   --page-bg:        #150f27;
   --column-bg:      #1e1735;
   --box-bg:         #2a2046;
@@ -143,7 +143,7 @@ body {
   transition: background-color 0.25s ease;
 }
 
-h1, h2, h3, p {
+h1, h2, h3, p, figure, blockquote {
   margin: 0;
 }
 
@@ -153,8 +153,16 @@ h1, h2, h3, p {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1.5rem;
-  margin-bottom: 2rem;
+  gap: 2.5rem;
+  /* Room below for the quote's soft edge, then a divider before the timeline. */
+  padding-bottom: 3.25rem;
+  margin-bottom: 2.75rem;
+  border-bottom: 2px solid var(--hairline);
+}
+
+.titles {
+  flex: 1;
+  min-width: 0;
 }
 
 h1 {
@@ -165,20 +173,26 @@ h1 {
   line-height: 1.1;
 }
 
-.subtitle {
-  color: var(--subheading-color);
-  font-size: 1.1rem;
-  font-weight: 500;
-  margin-top: 0.5rem;
+/* Opening quote: a slightly darker patch that fades softly into the page,
+   tinted toward the theme's page color. No border; the edge is a blur. */
+.epigraph {
+  --epigraph-bg: color-mix(in srgb, var(--page-bg) 60%, var(--column-bg));
+  margin-top: 2.25rem;
+  padding: 1.4rem 1.7rem;
+  border-radius: 28px;
+  background: radial-gradient(ellipse at 30% 40%,
+                var(--epigraph-bg) 0%,
+                color-mix(in srgb, var(--epigraph-bg) 70%, var(--column-bg)) 100%);
+  box-shadow: 0 0 36px 14px color-mix(in srgb, var(--epigraph-bg) 70%, var(--column-bg));
 }
 
-.lead {
-  font-size: 1.25rem;
-  line-height: 1.6;
-  max-width: 44rem;
-  padding-bottom: 2.5rem;
-  margin-bottom: 2.5rem;
-  border-bottom: 1px solid var(--hairline);
+.epigraph blockquote {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 0.98rem;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--heading-color);
+  white-space: pre-wrap;   /* keep the breaks between passages and attribution */
 }
 
 /* ---------- Zigzag timeline ---------- */
@@ -261,15 +275,15 @@ h1 {
   white-space: pre-wrap;   /* keep line breaks typed into the box */
 }
 
-/* Nerd mode: boxes stick to the column's edge on their outer side. */
-[data-mode="nerd"] .panel.side-left .box {
+/* In-depth: boxes stick to the column's edge on their outer side. */
+[data-mode="in-depth"] .panel.side-left .box {
   margin-left: calc(-1 * var(--column-pad));
   border-left: none;
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
 }
 
-[data-mode="nerd"] .panel.side-right .box {
+[data-mode="in-depth"] .panel.side-right .box {
   margin-right: calc(-1 * var(--column-pad));
   border-right: none;
   border-top-right-radius: 0;
@@ -329,6 +343,11 @@ h1 {
   align-items: start;
   padding-top: 2.5rem;
   border-top: 1px solid var(--hairline);
+}
+
+/* Table hidden: the letter gets the whole row. */
+.action:has(> .action-table[hidden]) {
+  grid-template-columns: 1fr;
 }
 
 .action .panel-label {
@@ -510,51 +529,26 @@ h1 {
   outline-offset: 2px;
 }
 
-/* Temporary drafting switch, set apart from the real ones. */
+/* Dev tools show only when serve.py is running (js/main.js sets data-dev).
+   Visitors, e.g. on GitHub Pages, never see them, or the "Empty …" hints. */
+html:not([data-dev="true"]) .toolbar,
+html:not([data-dev="true"]) .dev-only {
+  display: none;
+}
+
+html:not([data-dev="true"]) [data-path]:empty::before {
+  content: none;
+}
+
+/* Temporary drafting switches, set apart from the real ones. */
 .switch-row.dev-only {
   padding-top: 0.5rem;
   border-top: 1px dashed var(--hairline);
 }
 
-/* Tooltips on the switch faces; text from "tooltip" in the content file. */
-.switch-icon {
-  position: relative;
-}
-
-.switch-icon[data-tooltip]::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  top: calc(100% + 0.6rem);
-  right: 0;
-  width: max-content;
-  max-width: 14rem;
-  padding: 0.45rem 0.7rem;
-  background: var(--heading-color);
-  color: var(--column-bg);
-  border-radius: 8px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  line-height: 1.35;
-  text-align: left;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 5;
-  transition: opacity 0.15s ease;
-}
-
-/* The left face's tooltip lines up with its left edge instead. */
-.switch-icon:first-child[data-tooltip]::after {
-  right: auto;
-  left: 0;
-}
-
-.switch-icon[data-tooltip]:hover::after,
-.switch-icon[data-tooltip]:focus-visible::after {
-  opacity: 1;
-}
-
-.switch-icon[data-tooltip=""]::after {
-  display: none;
+.switch-row.dev-only + .switch-row.dev-only {
+  padding-top: 0;
+  border-top: none;
 }
 
 /* ============================================================
@@ -635,11 +629,31 @@ h1 {
     padding: 2rem var(--column-pad) 8rem;
   }
 
-  /* Stacked: nerd-mode boxes run edge to edge. */
-  [data-mode="nerd"] .panel .box {
+  /* Stacked: in-depth boxes run edge to edge. */
+  [data-mode="in-depth"] .panel .box {
     margin-inline: calc(-1 * var(--column-pad));
     border-inline: none;
     border-radius: 0;
+  }
+
+  /* Too narrow to share a row: switch box on top, quote full width below. */
+  .intro {
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+
+  .titles {
+    flex-basis: 100%;
+    order: 2;
+  }
+
+  .switch-box {
+    margin-left: auto;
+  }
+
+  .epigraph {
+    margin-top: 1.75rem;
+    padding: 1.25rem 1.3rem;
   }
 
   .timeline-heading {
@@ -663,9 +677,5 @@ h1 {
 
   .action {
     grid-template-columns: 1fr;
-  }
-
-  .switch-icon[data-tooltip]::after {
-    max-width: 10rem;
   }
 }

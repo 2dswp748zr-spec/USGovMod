@@ -1,98 +1,108 @@
 {
   "title": {
-    "normal": "Normal Title",
-    "nerd": "Nerd Title"
-  },
-  "subtitle": {
-    "normal": "",
-    "nerd": ""
-  },
-  "tooltip": {
-    "normal": "",
-    "nerd": ""
+    "normal": "A CONSTITUTIONAL WAY TO REMOVE CORPORATE SPENDING FROM POLITICS",
+    "medium": "REMOVING CORPORATE MONEY FROM POLITICS, BUT CONSTITUTIONALLY",
+    "in-depth": "A CONSTITUTIONAL WAY TO REMOVE CORPORATE SPENDING FROM POLITICS"
   },
   "intro": {
     "normal": "Our politicians are dependent on corporate political spending for their political survival. This gives them a lot of say in what our leaders can put into law, and the loopholes they can close in the laws that do get passed.",
-    "nerd": ""
+    "medium": "",
+    "in-depth": ""
   },
   "timelineHeading": {
-    "normal": "The Situation",
-    "nerd": ""
+    "normal": "Our Situation",
+    "medium": "Our Situation",
+    "in-depth": ""
   },
   "sections": [
     {
       "header": {
         "normal": "PRECEDENT AND TRADITION ARE EXTREMELY IMPORTANT IN OUR LEGAL SYSTEM ",
-        "nerd": ""
+        "medium": "THE IMPORTANCE OF PRECEDENT AND TRADITION",
+        "in-depth": ""
       },
       "text": {
-        "normal": "Our justices are kind of making things up as they go. Imagine the founding fathers trying to regulate sugar content in children's breakfast cereals. Zealously adhering to precedent is one way our judges show they are trying to be fair in their judgements. ",
-        "nerd": ""
+        "normal": "Our justices are just making things up as they go. Imagine the founding fathers trying to regulate breakfast cereals. As our society developsZealously adhering to precedent and tradition is one way our judges show they are trying to be fair in their judgements. ",
+        "medium": "The foundation of our society is our legal system. If someone tries to hurt you, the legal system intervenes to punish the offender. If a dishonest business partner breaks a contract, the legal system steps in to force that partner to make it right. While our legal system is imperfect, those with confidence in the system choose to build productive businesses and happy lives on that foundation. \n\nUnpredictable and unfair judgments by our judiciary destroy that confidence. To be predictable, our judiciary maintains a strong culture of tradition and holding to precedent. In other words, judges care deeply about precedent because they know that the benefits of our society are dependent on that behavior.",
+        "in-depth": ""
       }
     },
     {
       "header": {
         "normal": "\"CORPORATIONS ARE PEOPLE, MY FRIEND\"",
-        "nerd": ""
+        "medium": "\"CORPORATIONS ARE PEOPLE, MY FRIEND\"",
+        "in-depth": ""
       },
       "text": {
-        "normal": "One of the oddities to come out of our English common law tradition is treating corporations like people. Basically, when the government wanted to make organizations that could do people things like own propery, sign contracts, and sue in courts of law; they called them 'articial persons', which would let them do the people things.",
-        "nerd": ""
+        "normal": "One oddity to come from our English common law tradition is treating corporations like people. Basically, when the government wanted to make organizations that could do people things like own propery, sign contracts, and sue in courts of law; they called them 'artificial persons' That let them do the people things legally.",
+        "medium": "One oddity to come from our English common law tradition is treating corporations like people. Jurists in medieval Europe wanted certain groups, such as towns or churches, to have legal powers that individuals had such as owning property, signing contracts, and suing in courts of law. They invented the idea of an \"artificial person\", which meant a legal entity that in some ways (but importantly not in <i>all</i> ways) is treated like a person under the law. Problem solved.",
+        "in-depth": ""
       }
     },
     {
       "header": {
-        "normal": "BUT WHY DOES THAT MEAN WE LET THEM SPEND ABSURD AMOUNTS OF MONEY IN OUR ELECTIONS?",
-        "nerd": ""
+        "normal": "BUT WHY DO WE LET THEM SPEND ABSURD AMOUNTS OF MONEY IN OUR ELECTIONS?",
+        "medium": "BUT WHY DO WE LET THEM SPEND SO MUCH IN OUR ELECTIONS?",
+        "in-depth": ""
       },
       "text": {
-        "normal": "In many previous court cases, the supreme court treated corporations as if they had the right to freedom of speech. In Citizen's United and similar cases during the next few years, the Supreme court looked at the mess of laws trying to work around that principle, decided the laws were not in line with the first ammendment, and struck them down. The floodgates of corporate political spending were opened.",
-        "nerd": ""
+        "normal": "In an unfortunate number of previous cases, the Supreme Court treated corporations as if they had the right to freedom of speech. In Citizens United and similar cases in the following years, the Supreme court looked at the mess of laws trying to work around that principle, determined the laws were not in line with the first amendment, and struck them down. The floodgates of corporate political spending were opened.",
+        "medium": "In an unfortunate number of previous opinions, the Supreme Court treated corporations, which are artificial persons, as if they had the right to freedom of speech. In Citizens United and similar cases, the Supreme Court looked at the mess of laws trying to work around that principle, determined those laws were not in line with the First Amendment, and struck down the limits on corporate election spending.\n\nAs a side note, this was not a completely unreasonable decision. It was, and remains, very controversial, but the majority took a principled stand against what they perceived as legislative overreach. It is just unfortunate that this principled stand erodes the democratic system that makes our country such a good place to live. ",
+        "in-depth": ""
       }
     },
     {
       "header": {
-        "normal": "The Montana Plan",
-        "nerd": ""
+        "normal": "A NEW WAY TO THINK ABOUT THE SITUATION",
+        "medium": "A NEW PARADIGM",
+        "in-depth": ""
       },
       "text": {
-        "normal": "Frankly, the laws were a mess and didn't do everything the legislatures wanted them to anyway. Going back to our legal tradition, another fact may help us. Every corporation has a charter, which is its definition as an organization and authorization from the state to exist. The state, recently Montana and Hawaii, are changing the definition of any corporation so that they can do everything they could before except spend money in political races. We don't need to pass laws about what they can say in elections if they just can't do any political speech in the first place.",
-        "nerd": ""
+        "normal": "Frankly, the laws were a mess and didn't do everything the legislatures wanted anyway. If we get into the nitty-gritty of corporate law, the state defines corporations through their charter, which is their legal authorization to exist and their definition as an organization. In the Montana plan, the state changes that definition so that they can do everything they could before <i>except</i> spend money in political races. We don't need laws about corporate political speech if they can't legally do a political speech in the first place.",
+        "medium": "Frankly, the laws were a mess and didn't do what they were intended to do anyway. We have a better way now. If we get into the nitty-gritty of corporate law, the state is actually what defines the corporation through its charter, its charter being both its authorization to exist and definition as an organization. In the Montana Plan, the state changes that definition so that a corporation can do all of the things it could do before <i>except</i> spend money in political races and ballot measures. We don't need laws preventing corporations from spending money in elections if by definition they can't in the first place.",
+        "in-depth": ""
       }
     },
     {
       "header": {
         "normal": "It's our turn.",
-        "nerd": ""
+        "medium": "IT'S OUR TURN",
+        "in-depth": ""
       },
       "text": {
-        "normal": "Technological and societal developments are breaking our world. Now, this isn't necessarily the end of the world, but it would help if our elected leaders are allowed to make the best decisions for the people, whatever we think those are. Below is a draft of a letter/email you can send to your elected representatives at the state level. If these efforts to remove corporate political spending sound good to you, please fill in the details and let your elected representatives know what they can do to earn your vote next election.",
-        "nerd": ""
+        "normal": "The technological and societal developments of our time aren't necessarily the end of the world, but it would help if our elected leaders are allowed to make the best decisions for the people, whatever we think those are. Below is a draft of a letter/email you can send to your elected representatives at the state level. If these efforts to remove corporate political spending sound good to you, please fill in the details and let your elected representatives know what they can do to earn your vote next election.",
+        "medium": "So far, Montana and Hawaii are implementing this plan: Hawaii through its legislature and Montana through a ballot initiative. Since states define what corporations are within their borders, this plan has to be implemented at the state level. When corporate war chests bankroll political campaigns, it makes it hard for politicians to upset those corporations, even if they think the offending policy would be better for the everyday person. \n\nBelow is a draft of a letter/email you can send to your elected representatives. If this policy sounds good to you, make the letter your own and let them know. I'm not that great a writer, so definitely treat the draft as inspiration rather than a formula. \n\nThis strategy is gaining traction in many states. Just by sharing your thoughts, you can be a part of that in your community. ",
+        "in-depth": ""
       },
       "links": {
         "header": {
           "normal": "",
-          "nerd": ""
+          "medium": "LINKS",
+          "in-depth": ""
         },
         "items": [
           {
             "label": {
-              "normal": "",
-              "nerd": ""
+              "normal": "The Chief Justice's Quote",
+              "medium": "The Chief Justice's Quote",
+              "in-depth": "The Chief Justice's Quote"
             },
             "url": {
-              "normal": "",
-              "nerd": ""
+              "normal": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep017/usrep017518/usrep017518.pdf#page=119",
+              "medium": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep017/usrep017518/usrep017518.pdf#page=119",
+              "in-depth": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep017/usrep017518/usrep017518.pdf#page=119"
             }
           },
           {
             "label": {
-              "normal": "",
-              "nerd": ""
+              "normal": "Ballotopedia",
+              "medium": "Find Your Representatives",
+              "in-depth": ""
             },
             "url": {
-              "normal": "",
-              "nerd": ""
+              "normal": "https://ballotpedia.org/Who_represents_me",
+              "medium": "https://ballotpedia.org/Who_represents_me",
+              "in-depth": ""
             }
           }
         ]
@@ -102,39 +112,54 @@
   "action": {
     "letterHeader": {
       "normal": "",
-      "nerd": ""
+      "medium": "LETTER DRAFT (MAKE IT YOUR OWN!)",
+      "in-depth": ""
     },
     "letter": {
-      "normal": "",
-      "nerd": ""
+      "normal": "Dear [Senator/Representative],\n\nRecently, Hawaii and Montana voted to remove the legal power of corporations to spend money in political campaigns and ballot measures in their state. I believe this is good policy and would like to see similar measures passed in our state. Can I ask your position on this issue, and would you be willing to promote this in the next session?\n\nAs Chief Justice John Marshall said: \"The objects for which a corporation is created are universally such as ... are deemed beneficial to the country.\" We want the companies of our nation to thrive because that contributes to the people thriving. We trust our lawmakers to create a system where a successful business contributes to a thriving community, especially with technological advancements such as AI. However, that is difficult when a corporation can threaten to primary you for creating legislation you think is best for our community.",
+      "medium": "Dear [Senator/Representative],\n\nRecently, Hawaii and Montana voted to remove the legal power of corporations to spend money in political campaigns and ballot measures in their states. I believe this is good policy and would like to see similar measures passed in our state. Can I ask your position on this issue, and would you be willing to promote this in the next session?\n\nAs Chief Justice John Marshall said: \"The objects for which a corporation is created are universally such as the government wishes to promote. They are deemed beneficial to the country; and this benefit constitutes the consideration, and, in most cases, the sole consideration of the grant.\" We want the companies of our nation to thrive because that contributes to the people thriving, not because a high share price is an inherent good. We trust our lawmakers to create a system where a successful business contributes to a thriving community, especially with [Pick an issue you care about. I'll be writing about AI displacing jobs]. However, that is difficult when a corporation can threaten to fund an opponent if you support legislation it doesn't like.\n\n[Your Signature]",
+      "in-depth": ""
     },
     "tableHeader": {
       "normal": "",
-      "nerd": ""
+      "medium": "",
+      "in-depth": ""
     },
     "columns": [
       {
         "normal": "",
-        "nerd": ""
+        "medium": "",
+        "in-depth": ""
       },
       {
         "normal": "",
-        "nerd": ""
+        "medium": "",
+        "in-depth": ""
       },
       {
         "normal": "",
-        "nerd": ""
+        "medium": "",
+        "in-depth": ""
       }
     ],
     "rows": [
       {
         "normal": "",
-        "nerd": ""
+        "medium": "",
+        "in-depth": ""
       },
       {
         "normal": "",
-        "nerd": ""
+        "medium": "",
+        "in-depth": ""
       }
     ]
+  },
+  "quote": {
+    "text": {
+      "normal": "\"A corporation is an artificial being, invisible, \nintangible, and existing only in contemplation of law.\nBeing the mere creature of Iaw, it possesses only\nthose properties which the charter of its creation con-\nfers upon it, either expressly, or as incidental to its\nvery existence. \n...\nThe objects for which a corporation is created are\nuniversally such as the government wishes to pro-\nmote. They are deemed beneficial to the country;\nand this benefit constitutes the consideration, and, in\nmost cases, the sole consideration of the grant.\"\n    - Chief Justice John Marshall",
+      "medium": "\"A corporation is an artificial being, invisible, intangible, and existing only in contemplation of law. Being the mere creature of law, it possesses only those properties which the charter of its creation confers upon it, either expressly, or as incidental to its very existence. \n...\nThe objects for which a corporation is created are universally such as the government wishes to promote. They are deemed beneficial to the country; and this benefit constitutes the consideration, and, in most cases, the sole consideration of the grant.\"\n    - Chief Justice John Marshall",
+      "in-depth": "\"A corporation is an artificial being, invisible, intangible, and existing only in contemplation of law. Being the mere creature of law, it possesses only those properties which the charter of its creation confers upon it, either expressly, or as incidental to its very existence. \n...\nThe objects for which a corporation is created are universally such as the government wishes to promote. They are deemed beneficial to the country; and this benefit constitutes the consideration, and, in most cases, the sole consideration of the grant.\"\n    - Chief Justice John Marshall"
+    }
   }
 }

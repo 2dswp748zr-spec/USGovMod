@@ -2,7 +2,7 @@
 
 Like `python3 -m http.server`, plus:
   - tells the browser not to cache, so a normal refresh shows the latest files
-  - lets the page's Save button write the content files (PUT /AI_Content.json)
+  - lets the page's Save button write the content file (PUT /Human_Content.json)
 
 Only listens on this computer (127.0.0.1), so nothing else on the network can
 reach it, and only the files in SAVABLE can be written.
@@ -16,7 +16,7 @@ from pathlib import Path
 HOST = "127.0.0.1"
 PORT = 8000
 ROOT = Path(__file__).parent.resolve()
-SAVABLE = {"AI_Content.json", "Human_Content.json"}
+SAVABLE = {"Human_Content.json"}
 MAX_BYTES = 1_000_000
 
 

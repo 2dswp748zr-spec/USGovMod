@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>USGovMod</title>
-  <link rel="stylesheet" href="css/style.css?v=11">
-  <script src="js/main.js?v=11" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=18">
+  <script src="js/main.js?v=18" defer></script>
 </head>
 <body>
   <div class="toolbar">
@@ -23,7 +23,10 @@
     <header class="intro">
       <div class="titles">
         <h1 data-path="title"></h1>
-        <p class="subtitle" data-path="subtitle"></p>
+        <!-- Opening quote: "quote" in the content file. Sits beside the switch box. -->
+        <figure class="epigraph">
+          <blockquote data-path="quote.text"></blockquote>
+        </figure>
       </div>
 
       <div class="switch-box" aria-label="Page options">
@@ -32,22 +35,14 @@
           <button type="button" class="switch" role="switch" aria-label="Dark mode"><span class="knob"></span></button>
           <button type="button" class="switch-icon" data-value="dark" title="Dark mode" aria-label="Dark mode">🌙</button>
         </div>
-        <!-- Each face's data-tooltip is filled from "tooltip" in the content file. -->
-        <div class="switch-row" data-switch="mode">
-          <button type="button" class="switch-icon" data-value="normal" aria-label="Normal mode">🙂</button>
-          <button type="button" class="switch" role="switch" aria-label="Nerd mode"><span class="knob"></span></button>
-          <button type="button" class="switch-icon" data-value="nerd" aria-label="Nerd mode">🤓</button>
-        </div>
-        <!-- Temporary: switches between AI_Content.json and Human_Content.json while drafting. -->
-        <div class="switch-row dev-only" data-switch="source">
-          <button type="button" class="switch-icon" data-value="ai" title="AI draft (AI_Content.json)" aria-label="AI draft">🤖</button>
-          <button type="button" class="switch" role="switch" aria-label="Human draft"><span class="knob"></span></button>
-          <button type="button" class="switch-icon" data-value="human" title="Human draft (Human_Content.json)" aria-label="Human draft">✍️</button>
+        <!-- Dev only (shown when serve.py runs): raw text (tags visible, editable) vs formatted (tags applied, read-only). -->
+        <div class="switch-row dev-only" data-switch="format">
+          <button type="button" class="switch-icon" data-value="raw" title="Raw text: tags shown as typed; click text to edit" aria-label="Raw text">🏷️</button>
+          <button type="button" class="switch" role="switch" aria-label="Formatted preview"><span class="knob"></span></button>
+          <button type="button" class="switch-icon" data-value="formatted" title="Formatted preview: tags like &lt;i&gt; applied; editing off" aria-label="Formatted preview">✨</button>
         </div>
       </div>
     </header>
-
-    <p class="lead" data-path="intro"></p>
 
     <!-- Panels are built by js/main.js from "sections". They alternate sides,
          starting on the side in data-start (?start=left to compare). -->
@@ -62,7 +57,8 @@
         <h3 class="panel-label" data-path="action.letterHeader"></h3>
         <textarea class="letter" data-path="action.letter" rows="16"></textarea>
       </div>
-      <div class="action-table">
+      <!-- Hidden for now: the legislator lookup isn't built. Remove "hidden" to bring it back. -->
+      <div class="action-table" hidden>
         <h3 class="panel-label" data-path="action.tableHeader"></h3>
         <table class="rep-table" id="rep-table"></table>
       </div>

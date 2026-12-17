@@ -8,25 +8,27 @@ const THEMES = ["civic", "midnight", "sage", "parchment", "slate", "dusk", "sky"
 // Marked "(new)" in the Theme menu while they're being tried out.
 const NEW_THEMES = ["sky", "lavender", "midnight-new", "dusk-new"];
 
-// Theme picked automatically when the mode or light/dark switch changes.
+// Reading levels. Every text field in the content files has one version per
+// level. Visitors see the first; the others can be opened with ?mode=normal
+// or ?mode=in-depth in the URL (there's no on-page switch).
+const LEVELS = ["medium", "normal", "in-depth"];
+
+// Theme picked automatically for each level when the light/dark switch changes.
 // The Theme menu can still override it.
 const DEFAULT_THEMES = {
-  normal: { light: "sky",      dark: "midnight-new" },
-  nerd:   { light: "lavender", dark: "dusk-new" },
+  medium:     { light: "sky",      dark: "midnight-new" },
+  normal:     { light: "sky",      dark: "midnight-new" },
+  "in-depth": { light: "lavender", dark: "dusk-new" },
 };
 
-// Content files. The "source" switch picks between them (temporary, for drafting).
-const SOURCES = {
-  ai:    "AI_Content.json",
-  human: "Human_Content.json",
-};
+// The page's text: every word in it is typed by hand.
+const CONTENT_FILE = "Human_Content.json";
 
 // Each switch row in index.html has a left value and a right value, and sets
-// <html data-NAME="value"> so CSS can react, e.g. [data-mode="nerd"] .x { ... }
+// <html data-NAME="value"> so CSS can react, e.g. [data-scheme="dark"] .x { ... }
 const SWITCHES = {
   scheme: { left: "light",  right: "dark" },
-  mode:   { left: "normal", right: "nerd" },
-  source: { left: "ai",     right: "human" },
+  format: { left: "raw",    right: "formatted" },
 };
 
 // Which side the first timeline panel sits on; they alternate from there.
@@ -38,31 +40,51 @@ const CONNECTOR_STYLES = ["dashed", "solid"];
 let content = null;
 
 const state = (name) => document.documentElement.dataset[name];
+// True only when the page is served by serve.py on this computer (see START).
+// Everywhere else, e.g. GitHub Pages, the dev tools stay hidden and off.
+const isDev = () => state("dev") === "true";
 // "v2": drafts saved before the mockup layout have a different shape; ignore them.
-const draftKey = () => `draft:v2:${state("source")}`;
+// ("human" is kept from when there were two files, so existing drafts still load.)
+const draftKey = () => "draft:v2:human";
 
 /* ============================================================
    CONTENT
-   Every text field in the JSON is { "normal": "...", "nerd": "..." }.
+   Every text field in the JSON is
+   { "normal": "...", "medium": "...", "in-depth": "..." }.
    ============================================================ */
 
+// Older files and saved drafts used { normal, nerd }. Rename "nerd" to
+// "in-depth" so nothing written before the change is lost.
+function upgradeContent(node) {
+  if (Array.isArray(node)) node.forEach(upgradeContent);
+  else if (node && typeof node === "object") {
+    if (typeof node.nerd === "string" && !("in-depth" in node)) {
+      node["in-depth"] = node.nerd;
+      delete node.nerd;
+    }
+    Object.values(node).forEach(upgradeContent);
+  }
+  return node;
+}
+
 async function loadContent() {
-  const file = SOURCES[state("source")];
+  const file = CONTENT_FILE;
   try {
-    const draft = localStorage.getItem(draftKey());
+    const draft = isDev() ? localStorage.getItem(draftKey()) : null;
     if (draft) {
-      content = JSON.parse(draft);
+      content = upgradeContent(JSON.parse(draft));
     } else {
       const response = await fetch(file, { cache: "no-store" });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      content = await response.json();
+      content = upgradeContent(await response.json());
     }
     render();
-    setStatus(draft ? "unsaved edits" : "click any text to edit");
+    setEditStatus();
   } catch (err) {
     console.error(`Could not load ${file}:`, err);
-    document.getElementById("panels").textContent =
-      `Could not load ${file}. Start the local server with: python3 serve.py`;
+    document.getElementById("panels").textContent = isDev()
+      ? `Could not load ${file}. Start the local server with: python3 serve.py`
+      : "Sorry, the page text didn't load. Try refreshing.";
   }
 }
 
@@ -73,6 +95,7 @@ function render() {
   buildTable();
 
   const mode = state("mode");
+  const formatted = state("format") === "formatted";
   document.querySelectorAll("main [data-path]").forEach((el) => {
     const value = getPath(el.dataset.path)?.[mode] ?? "";
     const placeholder = placeholderFor(el.dataset.path);
@@ -80,6 +103,14 @@ function render() {
       el.value = value;
       el.placeholder = placeholder;
       fitTextarea(el);
+    } else if (formatted) {
+      // Inserts the text as HTML so tags like <i> apply. Fine while all the
+      // text is typed by hand; settle on a safer way before the official
+      // launch (see README). Read-only, so an edit can't strip the tags out.
+      // This is the only view visitors get.
+      el.innerHTML = value;
+      el.contentEditable = "false";
+      el.dataset.placeholder = placeholder;
     } else {
       el.textContent = value;
       el.contentEditable = "plaintext-only";
@@ -88,10 +119,6 @@ function render() {
     }
   });
 
-  // Each face on the mode switch gets its own tooltip: tooltip.normal, tooltip.nerd.
-  document.querySelectorAll("[data-switch='mode'] .switch-icon").forEach((icon) => {
-    icon.dataset.tooltip = content.tooltip?.[icon.dataset.value] ?? "";
-  });
   updateDocumentTitle();
   drawConnectors();
 }
@@ -171,16 +198,21 @@ function makeEditable(tag, path, className) {
 function placeholderFor(path) {
   const field = path.split(".").filter((k) => isNaN(k)).pop();
   const names = {
-    title: "title", subtitle: "page sub header", intro: "intro",
+    title: "title",
     timelineHeading: "timeline heading", header: "header", subheader: "sub header",
     text: "text box", label: "link", letterHeader: "letter header",
     letter: "letter", tableHeader: "table header", columns: "column", rows: "row",
   };
+  if (path === "quote.text") return "Empty quote";
   return `Empty ${names[field] ?? field}`;
 }
 
+// Levels other than the visitors' one get a tag in the tab name, so open
+// tabs can be told apart while drafting.
 function updateDocumentTitle() {
-  document.title = content.title?.[state("mode")] || "USGovMod";
+  const mode = state("mode");
+  const title = content.title?.[mode] || "USGovMod";
+  document.title = mode === LEVELS[0] ? title : `${title} (${mode})`;
 }
 
 // ?start=left or ?start=right in the URL, otherwise PANEL_START.
@@ -260,6 +292,12 @@ function getPath(path) {
   return path.split(".").reduce((obj, key) => obj?.[key], content);
 }
 
+// Like getPath, but creates the field if the content file doesn't have it
+// yet (e.g. a file or saved draft from before "quote" was added).
+function fieldFor(path) {
+  return path.split(".").reduce((obj, key) => (obj[key] ??= {}), content);
+}
+
 function onEdit(event) {
   const el = event.target.closest("[data-path]");
   if (!el) return;
@@ -267,6 +305,7 @@ function onEdit(event) {
   if (el.tagName === "TEXTAREA") {
     value = el.value;
     fitTextarea(el);
+    if (!isDev()) return; // visitors can fill in the letter; nothing is saved
   } else {
     // Browsers leave a stray line break when a field is emptied; clear it so
     // the placeholder shows again.
@@ -274,7 +313,7 @@ function onEdit(event) {
     value = el.innerText;
   }
 
-  getPath(el.dataset.path)[state("mode")] = value;
+  fieldFor(el.dataset.path)[state("mode")] = value;
   if (el.dataset.path === "title") updateDocumentTitle();
   localStorage.setItem(draftKey(), JSON.stringify(content));
   setStatus("unsaved edits");
@@ -284,16 +323,15 @@ function downloadJson() {
   const blob = new Blob([JSON.stringify(content, null, 2) + "\n"], { type: "application/json" });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
-  link.download = SOURCES[state("source")];
+  link.download = CONTENT_FILE;
   link.click();
   URL.revokeObjectURL(link.href);
 }
 
 // DEV ONLY: serve.py accepts PUT /<file>.json. Remove with serve.py before launch.
 async function saveToFile() {
-  const file = SOURCES[state("source")];
   try {
-    const response = await fetch(file, {
+    const response = await fetch(CONTENT_FILE, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(content),
@@ -307,33 +345,33 @@ async function saveToFile() {
   }
 }
 
-// Shows the Save button only when the dev server says saving works.
-async function setUpSaving() {
-  try {
-    const response = await fetch("_dev/save", { cache: "no-store" });
-    if (!response.ok) return;
-    document.getElementById("save-btn").hidden = false;
-    document.getElementById("save-btn").addEventListener("click", saveToFile);
-    document.addEventListener("keydown", (event) => {
-      if ((event.ctrlKey || event.metaKey) && event.key === "s") {
-        event.preventDefault();
-        saveToFile();
-      }
-    });
-  } catch {
-    // No dev server (e.g. the public site): keep the button hidden.
-  }
+// Shows the Save button (dev only: called once serve.py has answered).
+function setUpSaving() {
+  document.getElementById("save-btn").hidden = false;
+  document.getElementById("save-btn").addEventListener("click", saveToFile);
+  document.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key === "s") {
+      event.preventDefault();
+      saveToFile();
+    }
+  });
 }
 
 async function resetContent() {
-  const file = SOURCES[state("source")];
-  if (!confirm(`Discard your on-page edits and reload ${file}?`)) return;
+  if (!confirm(`Discard your on-page edits and reload ${CONTENT_FILE}?`)) return;
   localStorage.removeItem(draftKey());
   await loadContent();
 }
 
+// The toolbar's default message for the current file and switches.
+function setEditStatus() {
+  if (state("format") === "formatted") return setStatus("formatted preview, switch to 🏷️ to edit");
+  setStatus(localStorage.getItem(draftKey()) ? "unsaved edits" : "click any text to edit");
+}
+
 function setStatus(text) {
-  document.getElementById("edit-status").textContent = `${SOURCES[state("source")]}: ${text}`;
+  document.getElementById("edit-status").textContent =
+    `${CONTENT_FILE}, ${state("mode")}: ${text}`;
 }
 
 /* ============================================================
@@ -390,13 +428,18 @@ function setSwitch(name, value) {
 // What else happens when the user flips a switch.
 function onSwitchChanged(name) {
   if (name === "scheme") applyDefaultTheme();
-  if (name === "mode") { applyDefaultTheme(); render(); }
-  if (name === "source") loadContent();
+  if (name === "format") { render(); setEditStatus(); }
 }
 
 function initialValue(name) {
   const { left, right } = SWITCHES[name];
-  // ?mode=nerd (etc.) in the URL wins, then the saved choice.
+  // Text shows formatted (✨) unless the URL asks for ?format=raw, and only
+  // on this computer: visitors can't switch to raw.
+  if (name === "format") {
+    const fromUrl = new URLSearchParams(location.search).get("format");
+    return isDev() && fromUrl === "raw" ? "raw" : "formatted";
+  }
+  // ?scheme=dark (etc.) in the URL wins, then the saved choice.
   const fromUrl = new URLSearchParams(location.search).get(name);
   const saved = localStorage.getItem(`switch:${name}`);
   const choice = [fromUrl, saved].find((v) => v === left || v === right);
@@ -430,12 +473,43 @@ function setUpSwitches() {
    START
    ============================================================ */
 
-setUpSwitches();
-setUpThemePicker();
-document.querySelector("main").addEventListener("input", onEdit);
-// Redraw the connector lines whenever anything changes size.
-new ResizeObserver(() => drawConnectors()).observe(document.getElementById("timeline"));
-document.getElementById("download-btn").addEventListener("click", downloadJson);
-document.getElementById("reset-btn").addEventListener("click", resetContent);
-setUpSaving();
-loadContent();
+// ?mode=normal or ?mode=in-depth in the URL; otherwise the visitors' level.
+function setUpLevel() {
+  const fromUrl = new URLSearchParams(location.search).get("mode");
+  document.documentElement.dataset.mode = LEVELS.includes(fromUrl) ? fromUrl : LEVELS[0];
+}
+
+// serve.py answers /_dev/save; GitHub Pages (or any plain host) doesn't.
+// That answer turns the dev tools on: <html data-dev="true">.
+async function detectDevServer() {
+  try {
+    const response = await fetch("_dev/save", { cache: "no-store" });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function start() {
+  document.documentElement.dataset.dev = String(await detectDevServer());
+  setUpLevel();
+  setUpSwitches();
+  setUpThemePicker();
+  document.querySelector("main").addEventListener("input", onEdit);
+  // Redraw the connector lines whenever anything changes size.
+  new ResizeObserver(() => drawConnectors()).observe(document.getElementById("timeline"));
+
+  if (isDev()) {
+    document.getElementById("download-btn").addEventListener("click", downloadJson);
+    document.getElementById("reset-btn").addEventListener("click", resetContent);
+    setUpSaving();
+    // Two tabs share one draft. When another tab edits or saves it, reload
+    // here so this tab never saves stale text over the newer edits.
+    window.addEventListener("storage", (event) => {
+      if (event.key === draftKey()) loadContent();
+    });
+  }
+  loadContent();
+}
+
+start();
